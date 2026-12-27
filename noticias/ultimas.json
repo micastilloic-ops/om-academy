@@ -1,0 +1,98 @@
+[
+ {
+  "fecha": "2026-12-27",
+  "items": [
+   {
+    "cat": "España y mercado",
+    "t": "España deja sin aprovechar una cuarta parte de su producción renovable posible",
+    "r": "La patronal APPA Renovables calcula unos 40 TWh perdidos en 2026, cerca del 25 % del potencial. Las limitaciones técnicas de la red suman alrededor de 29 TWh; el resto son paradas porque el precio no compensaba. El cierre definitivo del año llegará en enero.",
+    "por": "Cuando una planta baja de potencia, comprueba primero la consigna. En los informes, separa siempre la energía limitada de la perdida por avería: cambia el PR y la disponibilidad que se reclama.",
+    "f": "Merca2",
+    "url": "https://www.merca2.es/2026/12/22/vertidos-renovables-espana-2586597/",
+    "d": "2026-12-22",
+    "les": "re3"
+   },
+   {
+    "cat": "Seguridad",
+    "t": "Incendio en una planta de baterías de 200 MW y 800 MWh en Arizona",
+    "r": "Ocurrió el 19 de diciembre en Flatland Energy Storage, con equipos Tesla Megapack 2XL. No hubo heridos. EDPR habla de un incidente térmico en un transformador y dice que las baterías no resultaron afectadas según una primera inspección. La causa sigue sin confirmarse.",
+    "por": "En un sistema de baterías también arden otras cosas. El plan de emergencia debe cubrir transformadores y media tensión, además de las celdas.",
+    "f": "ESS News",
+    "url": "https://www.ess-news.com/2026/12/21/fire-at-flatland-battery-energy-storage-system-in-arizona/",
+    "d": "2026-12-21",
+    "les": "bs4"
+   },
+   {
+    "cat": "Baterías",
+    "t": "Muchos proyectos y pocas baterías: 323,9 MW en marcha en España",
+    "r": "Es menos del 1 % de los más de 35.000 MW que ya tienen acceso concedido, según datos de Red Eléctrica. El sector señala la financiación como el principal freno. La primera subasta del mercado de capacidad se espera para 2027, con contratos de hasta 15 años.",
+    "por": "Si se desbloquea la financiación, harán falta técnicos que sepan poner en marcha y mantener estos equipos. Es buen momento para dominar BMS, PCS y refrigeración.",
+    "f": "El Periódico de la Energía",
+    "url": "https://elperiodicodelaenergia.com/muchos-proyectos-y-pocas-baterias-el-reto-de-financiar-el-almacenamiento-en-espana",
+    "d": "2026-12-11",
+    "les": "bs5"
+   },
+   {
+    "cat": "Sungrow y fabricantes",
+    "t": "Sungrow suministrará 50 MWh de PowerTitan a Eneco en Países Bajos",
+    "r": "La batería, con refrigeración líquida, irá junto a un parque eólico en Hoek van Holland. La puesta en marcha se espera para agosto de 2027. El acuerdo abre además una cooperación más amplia en Países Bajos, Bélgica y Alemania.",
+    "por": "Son equipos de diseño integrado CA-CC en ambiente costero: corrosión, sellados y circuito de refrigerante serán puntos clave del preventivo.",
+    "f": "Energynews",
+    "url": "https://energynews.pro/en/sungrow-and-eneco-sign-50-mwh-battery-storage-agreement-in-the-netherlands",
+    "d": "2026-12-21",
+    "les": "bs3"
+   },
+   {
+    "cat": "Normativa",
+    "t": "Nuevos requisitos mínimos para conectarse a la red: RD 1064/2026",
+    "r": "Afecta a generación, demanda, almacenamiento, híbridas y compensadores síncronos. Entre lo que añade: no introducir oscilaciones, mantener estable la inyección durante un hueco de tensión y ayudar a amortiguar oscilaciones de potencia.",
+    "por": "Una planta nueva puede exigir ajustes y ensayos distintos a los de tus plantas actuales. Las noticias no aclaran cómo afecta a las existentes: mira el texto del BOE del 27 de noviembre.",
+    "f": "Smartgridsinfo",
+    "url": "https://www.smartgridsinfo.es/2026/11/25/nuevos-requisitos-conexion-aumentar-capacidad-reforzar-seguridad-redes-electricas",
+    "d": "2026-11-25",
+    "les": "in4"
+   },
+   {
+    "cat": "Tecnología",
+    "t": "Algunos módulos TOPCon se recuperan al sol del daño por ultravioleta",
+    "r": "El instituto Fraunhofer ISE vio que muchos módulos comerciales se degradan con luz ultravioleta, en laboratorio y en campo. Pero el ensayo de interior exagera la pérdida, y algunos módulos recuperan parte al exponerse al sol.",
+    "por": "No saques conclusiones de una sola medida de potencia. Para una reclamación, anota las condiciones y cuánto tiempo ha estado el módulo al sol antes del ensayo.",
+    "f": "Now.Solar",
+    "url": "https://now.solar/2026/11/26/german-researchers-find-some-solar-panels-recover-from-ultraviolet-aging-in-sunlight-prompting-changes-to-damage-testing-energies-media/",
+    "d": "2026-11-26",
+    "les": "ce6"
+   },
+   {
+    "cat": "España y mercado",
+    "t": "La UE instala un récord de 69,2 GW solares en 2026, pero espera caer en 2027",
+    "r": "SolarPower Europe cifra el parque en 480 GW y la aportación solar en torno al 15 % de la electricidad. El mercado apenas creció un 0,1 % y su escenario medio prevé un 12 % menos de instalación en 2027.",
+    "por": "Menos obra nueva no significa menos trabajo de O&M: el parque que hay que mantener sigue creciendo y envejeciendo.",
+    "f": "SolarPower Europe",
+    "url": "https://www.solarpowereurope.org/press-releases/new-report-eu-solar-breaks-generation-and-installation-records-easing-the-impact-of-europe-s-energy-crisis",
+    "d": "2026-12-15",
+    "les": "mt3"
+   },
+   {
+    "cat": "O&M y averías",
+    "t": "Para leer con calma: cómo cazar pérdidas que no hacen saltar ninguna alarma",
+    "r": "POWER repasa datos de flota de Estados Unidos: la disponibilidad mediana fue del 99 %, pero el 10 % peor de las plantas no pasó del 95 %. Propone comparar lo entregado con lo esperado, bloque a bloque.",
+    "por": "Ejemplo del artículo: un bloque que debía dar 1,6 MW y da 1,44 durante cuatro horas pierde 0,64 MWh sin una sola alarma. Compara siempre con el vecino.",
+    "f": "POWER Magazine",
+    "url": "https://www.powermag.com/reducing-performance-losses-in-utility-scale-solar-plants-an-om-approach/",
+    "d": "2026-10-19",
+    "les": "dg2"
+   }
+  ],
+  "num": {
+   "v": "110 €/MWh",
+   "t": "costó de media la electricidad fuera de las horas solares entre enero y octubre. En las horas solares, 30. Esa diferencia es la que busca una batería.",
+   "f": "El Periódico de la Energía",
+   "url": "https://elperiodicodelaenergia.com/muchos-proyectos-y-pocas-baterias-el-reto-de-financiar-el-almacenamiento-en-espana"
+  },
+  "pal": {
+   "p": "vertido",
+   "x": "Energía que una planta podría producir y no produce porque se lo ordenan o porque el precio no compensa. En inglés, curtailment. No es una avería: el equipo está sano y obedece.",
+   "les": "re3"
+  }
+ }
+]

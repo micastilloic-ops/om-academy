@@ -1,0 +1,29 @@
+/* v7: objetivos táctiles, navegación inferior en móvil y componentes nuevos */
+button,select,input[type=search],input[type=text],.jump,summary,footer a,article a.jump{min-height:44px}
+summary{display:flex;align-items:center;gap:10px;cursor:pointer}
+a.jump{display:inline-flex!important;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips .jump{margin:0}.chips [aria-pressed=true]{background:#ff8a1f;color:#07122b}
+.v7 h1{font-size:clamp(27px,6vw,40px);margin:12px 0}
+.path{list-style:none;padding:0;margin:0;position:relative}.path:before{content:'';position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:#2f4a80}
+.path li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;margin-bottom:10px;position:relative}.path .node{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#13264a;border:2px solid #2f4a80;font-weight:800;z-index:1}
+.path .now .node{background:#ff8a1f;border-color:#ff8a1f;color:#07122b}.path .done .node{background:#17406b;border-color:#ff8a1f;color:#ffa14a}
+.path details{background:#13264a;border:1px solid #2f4a80;border-radius:14px;padding:4px 14px}.path .now details{border-color:#ff8a1f;border-width:2px}.path summary{justify-content:space-between}.path p{margin:10px 0}
+.bar{display:block;height:6px;background:#1c3461;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#ff8a1f}
+.note{font-size:14px;color:#b3c1de;margin:16px 0}.fb{margin:12px 0;font-weight:600}.fb:empty{display:none}
+.opt.good{background:#17406b;color:#ffa14a}.opt.bad{background:#54202c;color:#ffb9ab}
+.warnbox{padding:12px;border-radius:10px;background:#46331a;color:#ffd79a;font-weight:600}.warnbox.bad{background:#54202c;color:#ffb9ab}[hidden]{display:none!important}
+.steps li{margin:8px 0}.steps small{display:block}
+.sym{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:2.2;vertical-align:middle}
+.symgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.symgrid button{display:flex;flex-direction:column;align-items:center;padding:8px 4px;background:#13264a;border:1px solid #2f4a80}.symgrid small{line-height:1.2;font-size:12.5px;overflow-wrap:normal}.path summary small{white-space:nowrap}
+#mods{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px}#mods i{width:17px;height:24px;background:#4b8fd0;border:1px solid #bcd8ef;border-radius:2px}#mods i.sh{background:#56636d}
+.figure strong{display:block;color:#ffa14a}
+.oneline{display:grid;position:relative;gap:6px;margin:12px 0}.oneline:before{content:'';position:absolute;left:25px;top:20px;bottom:20px;width:3px;background:#0a1633}.oneline button{position:relative;display:flex;align-items:center;gap:14px;text-align:left;background:#13264a;border:1px solid #2f4a80}.oneline i{width:18px;height:18px;border-radius:5px;background:#0a1633;flex:none}.oneline button.good{background:#17406b}.oneline button.bad{background:#54202c}
+.flow7{display:grid;gap:8px}.blk{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:8px;font-size:14px}.blk i{height:14px;border-radius:8px;background:linear-gradient(90deg,#ffa14a var(--w),#1c3461 var(--w))}.blk.low i{background:linear-gradient(90deg,#7cc4ff var(--w),#1c3461 var(--w))}.blk.off span{color:#ff8f85}
+dl{margin:8px 0}dt{font-weight:750;margin-top:10px}dd{margin:2px 0}
+.tablewrap{overflow-x:auto;background:#13264a;border-radius:12px;border:1px solid #2f4a80}.tablewrap table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}.tablewrap td,.tablewrap th{padding:9px 8px;border-bottom:1px solid #1c3461;text-align:right}
+input[type=search]{font:inherit;width:100%;padding:12px;border:1px solid #2f4a80;border-radius:12px}
+@media(max-width:740px){
+header nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#13264a;border-top:1px solid #2f4a80;padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);width:auto}
+header nav button{min-height:48px;font-size:13px}header nav button.on{background:#17406b;color:#ffa14a}
+body{padding-bottom:76px}main{padding-inline:16px}.read{padding-inline:0}.hero{padding-bottom:40px!important}
+}

@@ -1,0 +1,68 @@
+# O&M Academy v16
+
+Ejecutar: `cd dist && python3 -m http.server 8000 --bind 127.0.0.1` y abrir http://127.0.0.1:8000/
+
+## App de Android (`OM_Academy.apk`)
+- Instalar: abrir el archivo en el teléfono y permitir la instalación desde esa aplicación. Android 7 o posterior. No está en Google Play: Play Protect puede avisar.
+- Todo el curso va dentro y funciona sin conexión. Las noticias se leen de los RSS públicos de los medios al abrir la app, si han pasado 3 horas o ha cambiado el día.
+- Permisos: internet y vibración. Los enlaces se abren en el navegador del teléfono.
+- `android/construir_apk.py` crea el instalador sin SDK. `android/verificar_apk.py` lo relee con código aparte. `android/proyecto` es el mismo programa para Android Studio.
+- `android/clave_firma.pem` firma las actualizaciones: guárdala y no la compartas. Sin ella, una versión nueva no se instala encima de esta.
+- Sin probar en un teléfono real. El laboratorio de importar archivos no abre el selector de archivos dentro de la app.
+
+## Publicar una actualización
+1. Cambiar el contenido en `dist` y pasar las pruebas.
+2. `python3 publicar/empaquetar.py VERSION ruta_del_repositorio "notas"`, con un número mayor que el de `app/version.json`.
+3. Subir `app/` a la rama `main`. Las apps lo aplican al abrirse con internet (como mucho, una comprobación por hora).
+- Hace falta `publicar/clave_actualizaciones.pem`. No está en el repositorio: guardarla y no compartirla.
+- Si una versión no arranca tres veces seguidas, la app la descarta y vuelve al contenido instalado.
+- `python3 tests/test_actualizacion.py` (21) prueba el ciclo completo, con firmas falsas y versiones rotas.
+
+## Móvil (`movil.js`, `movil.css`) y consulta (`consulta.js`)
+- Lecciones a pantalla completa, botón principal abajo, cinco pestañas, teclado numérico y vibración.
+- Buscador (`#buscar`), formulario (`#formulas`) y vídeos externos elegidos por título, sin revisar.
+- `python3 tests/test_app.py` (60) simula la app, con y sin red.
+
+## Aprende
+9 bloques, 26 unidades, 127 lecciones, 308 explicaciones y 452 ejercicios (muchos con números nuevos cada vez).
+- `curso0.js`: dibujos y tipos de tarjeta. `curso1.js` a `curso4.js`: contenido. `leccion.js`: motor, repaso, pruebas, apuntes y temario.
+- Cada unidad: apuntes y prueba de 12 preguntas (80 % para superarla; sirve para saltar lo que ya sabes).
+- Repaso espaciado: 1, 3, 7, 16, 35 y 90 días.
+- El temario y los planes de estudio consultados están en `#temario`.
+
+## Nivel universitario (`uni.js`)
+- 26 lecciones opcionales, una por unidad: 29 demostraciones paso a paso, 32 problemas largos con datos nuevos, 26 gráficos con reto y bibliografía. Fórmulas en MathML nativo.
+- Cada demostración declara sus hipótesis y dónde deja de valer. `python3 tests/test_uni.py` resuelve las 26.
+
+## Noticias (`noticias.js`, `noticias.css`)
+- Lee la colección `ediciones` de la base de datos del artefacto. Una tarea programada escribe una edición al día. Solo escribe la persona propietaria.
+- Los temas preferidos se guardan en `revista/ajustes`.
+- En la app no se usa esa base de datos: se leen los RSS (lista en `FEEDS`). Al abrir el curso desde el ordenador, el navegador bloquea esos RSS.
+
+## Revisión independiente
+Cuatro revisores (agentes de Claude, no personas) leyeron el temario por especialidades: 74 hallazgos, contrastados y corregidos. No equivale a la firma de un ingeniero ni de PRL.
+- Los textos del BOE no se pudieron abrir desde aquí. Cotejar RD 614/2001 (anexo I), RD 1064/2026 y Orden TED/82/2026 con el original.
+
+## 3D
+- `motor3d.js`: motor propio en WebGL 2, sin dependencias ni conexión. `equipos3d.js`: cinco equipos con piezas, averías y retos. `planta3d.js`: planta, seguidores, energía y dron.
+- Disposición de piezas y temperaturas didácticas: no son planos ni datos de fabricante.
+- `python3 tests/test_3d.py` recorre todas las piezas y averías tocando el modelo.
+
+## Sol, el tutor (`sol.js`, `sol.css`)
+- Al preguntar, envía a Claude la pregunta, la conversación reciente y el contenido de la pantalla. Usa la cuenta de Claude de quien pregunta y pide permiso la primera vez.
+- Las normas de Sol están en `RULES`. La conversación se guarda solo en la pestaña.
+- En la copia local (este ZIP) no hay conexión con Claude: Sol busca la explicación del curso que mejor encaja.
+
+## Pruebas (Chromium, 360, 390 y 1280 px)
+- `python3 tests/verificar_calculos.py`: recalcula aparte las operaciones escritas y contrasta respuestas.
+- `test_sol.py` (50), con un Claude simulado.
+- `test_uni.py` (440) y `test_noticias.py` (71, con base de datos simulada).
+- `test_juego.py` (447), `test_equipos.py` (123), `test_misiones.py` (78), `test.py` (96).
+
+No probado: móviles físicos, Safari/iOS, Firefox, lector de pantalla, alumnos reales.
+
+## Límites
+- Texto técnico redactado para este curso, sin revisión de un ingeniero ni de PRL. Revisar antes de usarlo como formación interna.
+- Las fuentes de planes de estudio se leyeron en parte: del BOJA de Andalucía, casi todo; del RD 1127/2010, la primera mitad. El BOE del RD 385/2011 no se pudo abrir.
+- Los valores de IEC 62446-1 proceden de resúmenes públicos (Fluke e Hioki), no de la norma.
+- No sustituye a la FP, al certificado, al grado ni a la práctica supervisada. No habilita para trabajar en instalaciones.

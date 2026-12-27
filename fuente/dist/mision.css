@@ -1,0 +1,12 @@
+/* v8 · misiones */
+.plant{background:#0a1633;color:white;border-radius:20px;padding:20px 16px;margin:12px 0}.plant h1{margin:8px 0}.plant .tag{color:#ffa14a}
+.zones{display:flex;align-items:stretch}.zones i{width:10px;align-self:center;height:3px;background:#ffa14a;flex:none}
+.zones button{flex:1;min-width:0;background:#1c3461;color:white;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;font-size:12px;line-height:1.2}.zones b{font-size:22px;color:#ffa14a}.zones small{color:#b3c1de}
+.path a{display:block;background:#13264a;border:1px solid #2f4a80;border-radius:14px;padding:10px 14px;text-decoration:none}.path a small{display:block;font-weight:400}.path .now a{border:2px solid #ff8a1f}
+.due{border:2px solid #d08a1e}
+.dots{display:flex;gap:5px;margin:12px 0}.dots i{flex:1;height:7px;border-radius:5px;background:#1c3461}.dots .d{background:#ff8a1f}.dots .n{background:#ff8a1f}
+.story{font-size:19px;line-height:1.5}.formula{font-size:21px;font-weight:750;color:#ffa14a;background:#1c3461;border-radius:12px;padding:12px;text-align:center}
+.mv text{fill:white;font-size:13px}.mv .flow{stroke-dasharray:7 5;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-24}}@media(prefers-reduced-motion:reduce){.mv .flow{animation:none}}
+.m8 form input,.m8 textarea{font:inherit;width:100%;padding:13px;border:1px solid #2f4a80;border-radius:12px;margin:8px 0}.m8 form button,.m8 .next{width:100%;margin-top:8px}.m8 .next,.m8 #end,.m8 #cmp{background:#ff8a1f;color:#07122b;min-height:48px}
+.m8 .opt:disabled{color:inherit}.m8 .ev small{float:right}.m8 .evi{margin:0 0 10px}.clock{font-weight:750}
+.m8 .choice{display:flex;gap:10px;align-items:center;background:#13264a;border:1px solid #2f4a80;border-radius:10px;padding:12px;margin:8px 0}.m8 .choice input{width:20px;height:20px;flex:none}
