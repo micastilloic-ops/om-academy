@@ -11,3 +11,6 @@
 .gfin{border-radius:18px;padding:16px 18px;margin:12px 0;background:#46331a;color:#ffe9cf}.gfin.ok{background:#17406b;color:#e2f1ff}.gfin.no{background:#54202c;color:#ffe0d9}.gfin h2{margin:0 0 6px}.gfin p{margin:0;font-size:17px}
 .parte{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 Archivo,system-ui,sans-serif;background:#07102a;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;user-select:text;-webkit-user-select:text}.gfu a{color:var(--or2)}
 .gcard small{color:#07122b!important;display:block;line-height:1.35}.gcard:hover{color:var(--ink)}
+/* v19 · alarmas */
+.acta{display:block;background:var(--or);color:var(--ink)!important;border-radius:16px;padding:14px 18px;margin:14px 0 18px;min-height:64px}.acta b{display:block;font-size:20px}.acta small{color:#07122b!important;font-size:15px;font-weight:600}
+.acod{color:var(--or2);font-weight:800;font-size:20px;margin:16px 0 0}.atit{margin:2px 0 2px!important;text-wrap:balance}.gui #alq{font-size:21px;padding:15px;width:100%}.gui form{margin:12px 0}.glis h2{margin:26px 0 8px}

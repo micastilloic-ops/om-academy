@@ -15,6 +15,10 @@ Ejecutar: `cd dist && python3 -m http.server 8000 --bind 127.0.0.1` y abrir http
 - Textos basados en el manual del SG285/320/333/350HX, el del Logger1000 y el protocolo v1.1.53 de Sungrow, leídos en parte. Cotejar con la variante real.
 - `python3 tests/test_guias.py` recorre todos los pasos y comprueba que ningún camino llega a «arrancar» sin preguntar antes si hay alguien trabajando.
 
+## Alarmas (`alarmas.js`)
+- Explica todos los códigos de la tabla de averías del manual SG285/320/333/350HX (Ver29) y los estados del protocolo. Cada ficha indica si el nombre viene de ese manual, de los del SG250HX/SG125HV o de catálogos de otros modelos.
+- Sin códigos de batería: falta la lista del PowerTitan. `python3 tests/test_alarmas.py` compara la cobertura con una copia independiente de la tabla.
+
 ## Publicar una actualización
 1. Cambiar el contenido en `dist` y pasar las pruebas.
 2. `python3 publicar/empaquetar.py VERSION ruta_del_repositorio "notas"`, con un número mayor que el de `app/version.json`.
