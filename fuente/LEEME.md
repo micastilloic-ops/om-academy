@@ -1,4 +1,4 @@
-# O&M Academy v16
+# O&M Academy v20
 
 Ejecutar: `cd dist && python3 -m http.server 8000 --bind 127.0.0.1` y abrir http://127.0.0.1:8000/
 
@@ -57,10 +57,13 @@ Cuatro revisores (agentes de Claude, no personas) leyeron el temario por especia
 - Disposición de piezas y temperaturas didácticas: no son planos ni datos de fabricante.
 - `python3 tests/test_3d.py` recorre todas las piezas y averías tocando el modelo.
 
-## Sol, el tutor (`sol.js`, `sol.css`)
+## Vega, la tutora (`vega.js`, `vega.css`, chat en `sol.js`)
 - Al preguntar, envía a Claude la pregunta, la conversación reciente y el contenido de la pantalla. Usa la cuenta de Claude de quien pregunta y pide permiso la primera vez.
-- Las normas de Sol están en `RULES`. La conversación se guarda solo en la pestaña.
-- En la copia local (este ZIP) no hay conexión con Claude: Sol busca la explicación del curso que mejor encaja.
+- Las normas de Vega están en `RULES`. La conversación se guarda solo en la pestaña.
+- En la copia local (este ZIP) no hay conexión con Claude: Vega busca la explicación del curso que mejor encaja.
+- `vega.js` modela y anima el personaje (diseño propio) con WebGL, sin librerías. Si el dispositivo no lo admite, sale un retrato fijo. API: `Vega.crea('cara'|'busto'|'cuerpo')`, `Vega.gesto(nombre, segundos)`.
+- `reto.js`: página `#vega`, reto `#reto` de 60 segundos, tres objetivos al día, estrellas y equipo que se desbloquea. Se guarda en `omVega`, solo en el dispositivo.
+- Las clases CSS y el archivo del chat conservan el nombre «sol».
 
 ## Pruebas (Chromium, 360, 390 y 1280 px)
 - `python3 tests/verificar_calculos.py`: recalcula aparte las operaciones escritas y contrasta respuestas.
@@ -69,6 +72,8 @@ Cuatro revisores (agentes de Claude, no personas) leyeron el temario por especia
 - `test_juego.py` (447), `test_equipos.py` (123), `test_misiones.py` (78), `test.py` (96).
 
 No probado: móviles físicos, Safari/iOS, Firefox, lector de pantalla, alumnos reales.
+
+- `python3 tests/test_vega.py`: Vega, reto, objetivos, equipo y retrato de reserva.
 
 ## Límites
 - Texto técnico redactado para este curso, sin revisión de un ingeniero ni de PRL. Revisar antes de usarlo como formación interna.
