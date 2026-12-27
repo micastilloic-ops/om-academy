@@ -10,6 +10,11 @@ Ejecutar: `cd dist && python3 -m http.server 8000 --bind 127.0.0.1` y abrir http
 - `android/clave_firma.pem` firma las actualizaciones: guárdala y no la compartas. Sin ella, una versión nueva no se instala encima de esta.
 - Sin probar en un teléfono real. El laboratorio de importar archivos no abre el selector de archivos dentro de la app.
 
+## En planta (`guias.js`)
+- Diez guías de diagnóstico en forma de árbol. Cada paso indica si es a distancia, delante del equipo o solo para personal autorizado; estos últimos piden confirmación.
+- Textos basados en el manual del SG285/320/333/350HX, el del Logger1000 y el protocolo v1.1.53 de Sungrow, leídos en parte. Cotejar con la variante real.
+- `python3 tests/test_guias.py` recorre todos los pasos y comprueba que ningún camino llega a «arrancar» sin preguntar antes si hay alguien trabajando.
+
 ## Publicar una actualización
 1. Cambiar el contenido en `dist` y pasar las pruebas.
 2. `python3 publicar/empaquetar.py VERSION ruta_del_repositorio "notas"`, con un número mayor que el de `app/version.json`.

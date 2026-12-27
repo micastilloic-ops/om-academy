@@ -1,7 +1,7 @@
 'use strict';
 /* v16 · Actualización de contenidos en la app instalada. Solo actúa dentro del APK (window.NATIVO). Acepta paquetes firmados y con versión superior */
 {const REPO='https://raw.githubusercontent.com/micastilloic-ops/om-academy/main/',CLAVE='__CLAVE__',K='omPaq',H1=36e5
-const NOVEDAD='Esta es la primera actualización que llega sola: si lees esto, el sistema funciona. La revista trae ya las noticias resumidas para tu trabajo.'
+const NOVEDAD='Llega «En planta»: diez guías para diagnosticar averías paso a paso, con parte para copiar. Empieza por aislamiento, comunicación y Key stop.'
 const V=()=>window.OMV||0
 /* SHA-256 y comprobación RSA PKCS#1 v1.5 sin depender del navegador */
 const sha256=m=>{let P=[],h=[],k=[],n=2,fr=x=>((x-Math.floor(x))*4294967296)|0;while(P.length<64){if(P.every(p=>n%p)){if(P.length<8)h.push(fr(Math.sqrt(n)));k.push(fr(Math.cbrt(n)));P.push(n)}n++}
@@ -24,7 +24,7 @@ let d=JSON.parse(p);if(d.v!==i.v||typeof d.pag?.['index.html']!=='string')throw 
 try{localStorage.setItem(K,p)}catch{throw Error('espacio')}pon('omPaqIntento',0);return{v:i.v,nueva:true,notas:i.notas||''}}
 window.OMact={V,busca,firmaOk,sha256,texto}
 if(window.NATIVO&&document.querySelector('#app')){let lista=null,t0=Date.now(),corre=false,estado='',root=document.documentElement
-const libre=()=>!root.classList.contains('enfoque')&&!root.classList.contains('sol-open')&&!/^#(inc-|prueba|practica|eq-|v3-|planta3d|dron3d|m-|buscar)/.test(location.hash)
+const libre=()=>!root.classList.contains('enfoque')&&!root.classList.contains('sol-open')&&!/^#(inc-|g-|prueba|practica|eq-|v3-|planta3d|dron3d|m-|buscar)/.test(location.hash)
 const aplica=()=>location.reload()
 const aviso=()=>{if(document.querySelector('.actu'))return;let a=document.createElement('div');a.className='actu';a.setAttribute('role','status');let p=document.createElement('p'),b=document.createElement('button');p.textContent='Hay contenido nuevo listo.';b.textContent='Aplicar';b.onclick=aplica;a.append(p,b);document.body.append(a);setTimeout(()=>a.remove(),12000)}
 const pinta=()=>{let e=document.querySelector('#verapp');if(e)e.textContent=estado}
