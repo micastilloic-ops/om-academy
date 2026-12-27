@@ -1,6 +1,7 @@
 'use strict';
 /* v16 · Actualización de contenidos en la app instalada. Solo actúa dentro del APK (window.NATIVO). Acepta paquetes firmados y con versión superior */
 {const REPO='https://raw.githubusercontent.com/micastilloic-ops/om-academy/main/',CLAVE='__CLAVE__',K='omPaq',H1=36e5
+const NOVEDAD='Esta es la primera actualización que llega sola: si lees esto, el sistema funciona. La revista trae ya las noticias resumidas para tu trabajo.'
 const V=()=>window.OMV||0
 /* SHA-256 y comprobación RSA PKCS#1 v1.5 sin depender del navegador */
 const sha256=m=>{let P=[],h=[],k=[],n=2,fr=x=>((x-Math.floor(x))*4294967296)|0;while(P.length<64){if(P.every(p=>n%p)){if(P.length<8)h.push(fr(Math.sqrt(n)));k.push(fr(Math.cbrt(n)));P.push(n)}n++}
@@ -31,7 +32,7 @@ async function mira(f){if(corre)return;if(lista){if(f)aplica();return}if(!f&&Dat
 corre=true;estado='Buscando…';pinta();try{let r=await busca();if(r.apk)estado='Hay una app nueva que se instala a mano. Pídesela a Claude o descárgala del repositorio.';else if(r.nueva){lista=r;estado='Versión '+r.v+' descargada. Se aplica al volver a abrir.';if(f||(Date.now()-t0<12000&&libre()))aplica();else aviso()}else estado='Tienes la última versión.'}
 catch(e){estado={firma:'La descarga no es auténtica y se ha descartado.',contenido:'La descarga llegó incompleta. Se intentará más tarde.',espacio:'No hay espacio en el móvil para la actualización.'}[e.message]||'No se ha podido comprobar. Se intentará más tarde.'}corre=false;pinta()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(lista&&libre())aplica();else mira()});addEventListener('online',()=>mira())
-{const rv=review;review=()=>{rv();app.firstElementChild.insertAdjacentHTML('beforeend',`<article class="veract"><h3>La app</h3><p>Versión ${V()}. Se actualiza sola al abrirla con internet.</p><p class="note" id="verapp" role="status">${estado}</p><button id="vact">Buscar actualización</button></article>`);document.querySelector('#vact').onclick=()=>mira(true)}}
+{const rv=review;review=()=>{rv();app.firstElementChild.insertAdjacentHTML('beforeend',`<article class="veract"><h3>La app</h3><p>Versión ${V()}. Se actualiza sola al abrirla con internet.</p>${V()>16?`<p><b>Novedades.</b> ${NOVEDAD}</p>`:''}<p class="note" id="verapp" role="status">${estado}</p><button id="vact">Buscar actualización</button></article>`);document.querySelector('#vact').onclick=()=>mira(true)}}
 if(location.hash==='#progreso')review()
 /* arranque correcto: la portada tiene contenido y no hubo fallo grave */
 setTimeout(()=>{if(document.querySelector('#app')?.children.length)pon('omPaqIntento',0)},700)

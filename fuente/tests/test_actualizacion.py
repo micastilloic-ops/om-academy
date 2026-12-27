@@ -29,7 +29,7 @@ async def main():
         # actualización normal
         R.update(rep(17,marca('diecisiete')));await pg.evaluate("localStorage.removeItem('omPaqVisto')");await pg.reload();await pg.wait_for_function("window.MARCA==='diecisiete'",timeout=15000);await pg.wait_for_selector('.blocks')
         c(await pg.evaluate("OMV===17&&A.xp===77&&!!A.done.mat1"),'se aplica sola y conserva el progreso');await pg.wait_for_timeout(900);c(await pg.evaluate("localStorage.omPaqIntento")=='0','arranque confirmado')
-        await pg.evaluate("location.hash='progreso'");await pg.wait_for_selector('#vact');c('Versión 17' in await pg.inner_text('.veract'),'versión visible');await pg.click('#vact');await pg.wait_for_function("/última versión/.test(document.querySelector('#verapp').textContent)");c(True,'al día')
+        await pg.evaluate("location.hash='progreso'");await pg.wait_for_selector('#vact');c('Novedades' in await pg.inner_text('.veract') and 'Versión 17' in await pg.inner_text('.veract'),'versión visible');await pg.click('#vact');await pg.wait_for_function("/última versión/.test(document.querySelector('#verapp').textContent)");c(True,'al día')
         # en mitad de una lección no interrumpe
         R.update(rep(18,marca('dieciocho')));await pg.evaluate("location.hash='l-cc2'");await pg.wait_for_selector('.enfoque');await pg.evaluate("localStorage.removeItem('omPaqVisto');window.dispatchEvent(new Event('online'))");await pg.wait_for_selector('.actu');c(await pg.evaluate("MARCA==='diecisiete'&&!!document.querySelector('.play')"),'no interrumpe la lección')
         await pg.click('.actu button');await pg.wait_for_function("window.MARCA==='dieciocho'");c(await pg.evaluate("location.hash==='#l-cc2'&&!!document.querySelector('.play')"),'vuelve al mismo sitio')
