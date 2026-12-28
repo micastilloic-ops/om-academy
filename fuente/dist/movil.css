@@ -27,3 +27,8 @@ body{padding-bottom:110px!important}
 @media(max-height:460px) and (orientation:landscape){.cover{min-height:220px!important}header strong{font-size:16px}}
 @media(max-width:740px){.enfoque .sol-tip{top:calc(7px + env(safe-area-inset-top,0px))!important;right:68px!important;border-radius:14px!important}.tools{gap:8px}.tools a{font-size:14.5px;gap:6px}}
 .actu{position:fixed;left:14px;right:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--raise);border:1px solid #5a78b8;border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px #0009;animation:sube .25s ease-out}.actu p{margin:0;font-weight:600}.actu button,.veract button{background:var(--or);color:var(--ink);border-radius:12px;min-height:46px;padding:10px 18px;font-weight:700}.enfoque .actu{bottom:auto;top:calc(62px + env(safe-area-inset-top,0px))}
+
+/* progreso */
+.yahecha{display:flex;align-items:center;gap:10px;margin:4px 0 10px;padding:8px 12px;border-radius:12px;background:var(--raise);font-size:15px}.yahecha span{flex:1}.yahecha .ico{width:20px;height:20px;flex:none;color:var(--or2)}.yahecha button{min-height:44px;padding:8px 12px;font-size:14px}
+.amedias{display:block;color:var(--or2);font-size:13px}
+.pcopia summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.pcopia textarea{width:100%;font:13px/1.4 ui-monospace,monospace;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0 10px;overflow-wrap:anywhere}

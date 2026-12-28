@@ -35,7 +35,7 @@ async def main():
         for w,hh in ((360,640),(390,844),(412,915)):
             await pg.set_viewport_size({'width':w,'height':hh})
             for l in ('l-cc2','l-ec1','l-av1','l-u24','l-u25'):
-                await pg.evaluate(f"location.hash='{l}'");await pg.wait_for_selector('.enfoque #ex .go')
+                await pg.evaluate("typeof CUR==='object'&&(CUR.l={})");await pg.evaluate(f"location.hash='{l}'");await pg.wait_for_selector('.enfoque #ex .go')
                 c(await pg.evaluate("""()=>{let g=document.querySelector('#ex .go').getBoundingClientRect(),s=document.querySelector('.sol-fab').getBoundingClientRect();let e=document.elementFromPoint(g.x+g.width/2,g.y+g.height/2);return g.bottom<=innerHeight&&g.top>=0&&!!e?.closest('.go')&&(s.bottom<=g.top||s.left>=g.right)&&getComputedStyle(document.querySelector('header')).display==='none'&&document.documentElement.scrollWidth<=innerWidth}"""),f'{l} {w}')
             await pg.evaluate("location.hash='l-cc2'");await pg.wait_for_timeout(50);await pg.click('#ex .go');await pg.fill('#num','1');c(await pg.get_attribute('#num','inputmode')=='decimal','teclado');await pg.click('form .go');await pg.wait_for_timeout(300)
             c(await pg.evaluate("(()=>{let g=document.querySelector('#foot .go').getBoundingClientRect();return g.bottom<=innerHeight+1&&g.top>0})()"),f'hoja {w}')

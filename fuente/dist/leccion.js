@@ -1,6 +1,9 @@
 'use strict';
 /* v11 · Motor de Aprende: portada por bloques, lecciones, prueba de unidad, repaso espaciado, apuntes y temario */
 A.srs??={};A.units??={}
+/* lecciones a medias: lo que queda por hacer de cada una */
+const CUR=load('omCur',{l:{}});CUR.l??={}
+const enCurso=id=>{let c=CUR.l[id];return c&&c.q?.length&&c.s>0?c:null}
 const ALL=[...LES,...ULES],findL=id=>ALL.find(l=>l.id===id)
 const EXK=new Map(ALL.flatMap(l=>l.ex.map(e=>[e.key,e])))
 A.weak=(A.weak||[]).map(w=>EXK.has(w)?w:hash(w)).filter(w=>EXK.has(w))
@@ -20,7 +23,7 @@ return`<details class="block" ${b===cur?'open':''}><summary><span class="bn">${b
 <div class="chips">${link('Biblioteca de módulos','biblioteca')}${link('Glosario','glosario')}${link('Práctica en campo','campo')}${link('Examen final','final')}</div>
 <p class="note">Formación no oficial. No habilita para trabajar en instalaciones eléctricas.</p></div>`)}
 function unitHTML(u,next){let d=unitDone(u)
-return`<section style="--u:${u.c}" id="u${u.i}"><header class="unit"><small>Unidad ${u.i+1}${A.units[u.i]?', prueba superada':''}</small><h2>${u.n}</h2><p>${u.d}</p></header><ol class="lessons">${u.lessons.map(l=>{let k=A.done[l.id],now_=next&&next.id===l.id;return`<li class="${k?'done':now_?'now':''}"><a href="#l-${l.id}"><span class="dot">${k?ico('ok'):now_?ico('play'):''}</span><span>${LES.find(x=>x.id===l.id).title}</span></a></li>`}).join('')}</ol>
+return`<section style="--u:${u.c}" id="u${u.i}"><header class="unit"><small>Unidad ${u.i+1}${A.units[u.i]?', prueba superada':''}</small><h2>${u.n}</h2><p>${u.d}</p></header><ol class="lessons">${u.lessons.map(l=>{let k=A.done[l.id],now_=next&&next.id===l.id;return`<li class="${k?'done':now_?'now':''}"><a href="#l-${l.id}"><span class="dot">${k?ico('ok'):now_?ico('play'):''}</span><span>${LES.find(x=>x.id===l.id).title}${enCurso(l.id)?`<small class="amedias">A medias: ${enCurso(l.id).s} de ${enCurso(l.id).n}</small>`:''}</span></a></li>`}).join('')}</ol>
 <div class="chips">${link('Apuntes','apuntes-'+u.i)}${link(A.units[u.i]?'Repetir la prueba':d?'Prueba de la unidad':'Ya me lo sé: hacer la prueba','prueba-'+u.i)}</div>
 <a class="reto uni ${A.done['u'+u.i]?'done':''}" href="#l-u${u.i}">${ico(A.done['u'+u.i]?'ok':'star')}<span><small>Opcional</small>Nivel universitario</span></a>
 ${u.eq.map(id=>{let e=EQ.find(x=>x.id===id),dn=eqDone(id)>=e.goals.length;return`<a class="reto ${dn?'done':''}" href="#eq-${id}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${EQI[id]}"/></svg><span><small>Equipo</small>${e.name}</span></a>`}).join('')}${u.mis.map(id=>{let m=MISSIONS.find(x=>x.id===id),ok=M.m[id]?.level;return`<a class="reto ${ok?'done':''}" href="#m-${id}">${ico(ok?'ok':'star')}<span><small>Misión</small>${m.title}</span></a>`}).join('')}</section>`}
@@ -38,15 +41,19 @@ const demo_=(e,open)=>`<p class="big">${e.intro}</p><ol class="dem">${e.st.map((
 const card=e=>e.t==='d'?demo_(e,1):`${e.pic?PIC[e.pic]||e.pic:''}${e.x?`<p class="big">${e.x}</p>`:''}${e.ej?`<div class="ejb"><b>Ejemplo</b>${tut(...e.ej)}</div>`:''}${e.ojo?`<div class="ojo"><b>Ojo</b><p>${e.ojo}</p></div>`:''}`
 const readNum=s=>{let raw=s.trim().replace('−','-').replace(/\s/g,'');if(/^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(raw))raw=raw.replace(/\./g,'');raw=raw.replace(',','.');let v=Number(raw);return!raw||!Number.isFinite(v)?null:v}
 function play(arg){let special=typeof arg==='object',les=special?arg:findL(arg);if(!les)return learnHome();if(!special)setRoute('l-'+arg)
-let mode=special?arg.mode:'',queue=[...les.ex],total=queue.length,solved=0,good=0,wrong=new Set()
+let mode=special?arg.mode:'',queue=[...les.ex],total=queue.length,solved=0,good=0,wrong=new Set(),sigue=false
+if(!special){let c=enCurso(les.id),q=c?.q.map(i=>les.ex[i]);if(c&&c.n===total&&c.h===hash(les.ex.map(e=>e.key).join())&&q.every(Boolean)){queue=q;solved=c.s;good=c.g;c.w.forEach(i=>wrong.add(les.ex[i]));sigue=true}}
+let guarda=()=>{if(special)return;let ix=e=>les.ex.indexOf(e);CUR.l[les.id]={n:total,h:hash(les.ex.map(e=>e.key).join()),q:queue.map(ix),s:solved,g:good,w:[...wrong].map(ix),t:Date.now()};store('omCur',CUR)}
 function show(){let src=queue[0];if(!src)return finish()
 let e=src;if(src.gen){let[q,a,why,tol]=src.gen();e={...src,q,a,why,tol}}
 window.curEx=e;window.curLes=les;window.curMode=mode;window.curAns=null
 view(0,`<div class="read duo play" style="--u:${les.u.c}"><div class="top"><a href="#" class="x" aria-label="Salir">✕</a><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${solved}"><i style="width:${100*solved/total}%"></i></div></div><div id="ex"></div><div id="foot" role="status"></div></div>`)
 let box=$q('#ex'),foot=$q('#foot'),h=mode==='prueba'?null:help(src),head=`<h2>${e.q}</h2>${e.pic&&!isTheory(e)?PIC[e.pic]||e.pic:''}`
-let next=()=>{queue.shift();solved++;show()}
+if(!special&&(sigue||A.done[les.id]&&!solved)){let sg=sigue;sigue=false;box.insertAdjacentHTML('beforebegin',`<p class="yahecha" role="status">${ico('ok')}<span>${sg?'Sigues donde lo dejaste.':'Ya has completado esta lección.'}</span><button type="button">${sg?'Empezar de nuevo':'Ir a la siguiente'}</button></p>`)
+$q('.yahecha button').onclick=()=>{if(sg){queue=[...les.ex];solved=good=0;wrong.clear();CUR.l[les.id]={t:Date.now()};store('omCur',CUR);show()}else{let nx=LES.find(l=>!A.done[l.id]);jump(nx?'l-'+nx.id:'')}}}
+let next=()=>{queue.shift();solved++;guarda();show()}
 let answer=(ok,why)=>{let c=box.querySelector('.tile.bad'),n=$q('#num');window.curAns={ok,said:n?n.value:c?c.textContent:''};dispatchEvent(new CustomEvent('om-answer',{detail:{ok,mode}}));box.querySelectorAll('button,input').forEach(b=>b.disabled=true);queue.shift();let first=!wrong.has(src)
-if(ok){solved++;if(first){good++;remember(src,true)}A.xp+=first?10:5}else{if(first)remember(src,false);wrong.add(src);if(mode==='prueba')solved++;else queue.push(src)}saveA()
+if(ok){solved++;if(first){good++;remember(src,true)}A.xp+=first?10:5}else{if(first)remember(src,false);wrong.add(src);if(mode==='prueba')solved++;else queue.push(src)}saveA();guarda()
 foot.className=ok?'yes':'no';foot.innerHTML=`<b>${ok?'¡Bien!':mode==='prueba'?'No es correcto.':'Casi. Volverá al final.'}</b><p>${why||''}</p>${!ok&&h?`<details class="again"><summary>Ver otra vez la explicación</summary><h3>${h.q}</h3>${card(h)}</details>`:''}<button class="go">Continuar</button>`;nbsp(foot);foot.querySelector('.go').onclick=show;foot.scrollIntoView({block:'nearest'})}
 let aid=()=>{if(!h)return;box.insertAdjacentHTML('beforeend',`<details class="again"><summary>No me acuerdo: ver la explicación</summary><h3>${h.q}</h3>${card(h)}</details>`)}
 if(e.t==='i'){box.innerHTML=`<h2>${e.q}</h2>${card(e)}<button class="go">Entendido</button>`;box.querySelector('.go').onclick=next}
@@ -81,7 +88,7 @@ if(mode==='prueba'){let p=Math.round(100*good/total),ok=p>=80;if(ok){A.units[les
 t=ok?'Unidad superada':'Todavía no';msg=`${good} de ${total} a la primera (${p} %). ${ok?'Las lecciones de la unidad quedan completadas.':'Hace falta un 80 %. Repasa los apuntes y vuelve: las preguntas cambian.'}`
 links=ok?'':link('Ver los apuntes','apuntes-'+les.u.i,'go')}
 else if(mode){t='Repaso terminado';msg=`${good} de ${total} a la primera. Lo acertado tardará más en volver; lo fallado, menos.`}
-else{A.done[les.id]={clean:clean||A.done[les.id]?.clean};t='Lección completada';msg=clean?'Sin un solo fallo.':wrong.size+(wrong.size===1?' ejercicio necesitó':' ejercicios necesitaron')+' otra vuelta. Lo verás pronto en el repaso.'
+else{CUR.l[les.id]={t:Date.now()};store('omCur',CUR);A.done[les.id]={clean:clean||A.done[les.id]?.clean};t='Lección completada';msg=clean?'Sin un solo fallo.':wrong.size+(wrong.size===1?' ejercicio necesitó':' ejercicios necesitaron')+' otra vuelta. Lo verás pronto en el repaso.'
 let nx=les.uni?ULES[les.u.i+1]:LES[LES.indexOf(les)+1],last=!les.uni&&(!nx||nx.u!==les.u);links=(last?link('Prueba de la unidad','prueba-'+les.u.i):'')+(nx?link('Siguiente: '+nx.title,'l-'+nx.id,'go'):'')+(les.u.eq[0]?link('Practicar con '+EQ.find(e=>e.id===les.u.eq[0]).name,'eq-'+les.u.eq[0]):'')}
 saveA()
 view(0,`<div class="read duo win" style="--u:${les.u.c}"><div class="medal">${ico(clean?'star':'ok')}</div><h1>${t}</h1><p class="big">${msg}</p><p>${streak()} ${streak()===1?'día seguido':'días seguidos'}, ${A.xp} puntos</p>${links}${link('Volver al inicio','','')}</div>`)}

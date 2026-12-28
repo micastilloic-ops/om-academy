@@ -1,4 +1,4 @@
-# O&M Academy v20
+# O&M Academy v21
 
 Ejecutar: `cd dist && python3 -m http.server 8000 --bind 127.0.0.1` y abrir http://127.0.0.1:8000/
 
@@ -64,6 +64,11 @@ Cuatro revisores (agentes de Claude, no personas) leyeron el temario por especia
 - `vega.js` modela y anima el personaje (diseño propio) con WebGL, sin librerías. Si el dispositivo no lo admite, sale un retrato fijo. API: `Vega.crea('cara'|'busto'|'cuerpo')`, `Vega.gesto(nombre, segundos)`.
 - `reto.js`: página `#vega`, reto `#reto` de 60 segundos, tres objetivos al día, estrellas y equipo que se desbloquea. Se guarda en `omVega`, solo en el dispositivo.
 - Las clases CSS y el archivo del chat conservan el nombre «sol».
+
+## Progreso (`progreso.js`)
+- Versión web: copia privada en la cuenta (`data/users/<id>/progreso`). App: se guarda en el móvil.
+- Código para pasarlo de un sitio a otro. Al juntar dos copias solo se suma.
+- `omCur` guarda las lecciones a medias. `python3 tests/test_progreso.py` prueba el paso de la versión publicada a la nueva.
 
 ## Pruebas (Chromium, 360, 390 y 1280 px)
 - `python3 tests/verificar_calculos.py`: recalcula aparte las operaciones escritas y contrasta respuestas.
