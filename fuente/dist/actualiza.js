@@ -1,7 +1,7 @@
 'use strict';
 /* v16 · Actualización de contenidos en la app instalada. Solo actúa dentro del APK (window.NATIVO). Acepta paquetes firmados y con versión superior */
 {const REPO='https://raw.githubusercontent.com/micastilloic-ops/om-academy/main/',CLAVE='__CLAVE__',K='omPaq',H1=36e5
-const NOVEDAD='Tu progreso está más seguro: las lecciones a medias siguen donde las dejaste, las hechas quedan marcadas y puedes pasarlo a otro dispositivo con un código. El reto ya no repite preguntas.'
+const NOVEDAD='La planta 3D tiene aspecto realista, hay cuatro misiones de batería, los partes de avería van en la copia de tu progreso y tienes una guía para cambiar de móvil.'
 const V=()=>window.OMV||0
 /* SHA-256 y comprobación RSA PKCS#1 v1.5 sin depender del navegador */
 const sha256=m=>{let P=[],h=[],k=[],n=2,fr=x=>((x-Math.floor(x))*4294967296)|0;while(P.length<64){if(P.every(p=>n%p)){if(P.length<8)h.push(fr(Math.sqrt(n)));k.push(fr(Math.cbrt(n)));P.push(n)}n++}

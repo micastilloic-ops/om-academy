@@ -32,3 +32,5 @@ body{padding-bottom:110px!important}
 .yahecha{display:flex;align-items:center;gap:10px;margin:4px 0 10px;padding:8px 12px;border-radius:12px;background:var(--raise);font-size:15px}.yahecha span{flex:1}.yahecha .ico{width:20px;height:20px;flex:none;color:var(--or2)}.yahecha button{min-height:44px;padding:8px 12px;font-size:14px}
 .amedias{display:block;color:var(--or2);font-size:13px}
 .pcopia summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}.pcopia textarea{width:100%;font:13px/1.4 ui-monospace,monospace;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0 10px;overflow-wrap:anywhere}
+/* v22 · cambio de móvil */
+.qrs{display:block;width:min(70vw,240px);margin:14px auto;border-radius:12px}.qurl{overflow-wrap:anywhere;font-size:14px;color:#b3c1de;user-select:all}.copiaya{border-left:4px solid #ff8a1f;padding:10px 14px;margin:14px 0;background:#13264a;border-radius:0 12px 12px 0}.copiaya a{color:#ffa14a;font-weight:650}

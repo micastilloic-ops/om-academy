@@ -1,7 +1,7 @@
 'use strict';
 /* Bloques 9 a 12: baterías, red, comunicaciones, ensayos y O&M */
 const B4=[
-{n:'La batería por dentro',d:'Química, carga y envejecimiento',eq:['bateria'],st:'Laborelec BESS: tecnologías, prestaciones y vida; UF0149: baterías y acumuladores',lessons:['5.0',
+{n:'La batería por dentro',d:'Química, carga y envejecimiento',mis:['celda','rack'],eq:['bateria'],st:'Laborelec BESS: tecnologías, prestaciones y vida; UF0149: baterías y acumuladores',lessons:['5.0',
 {id:'ba1',n:'Iones que van y vienen',ex:[
  X(g(`<rect x="20" y="20" width="60" height="90" class="fillo"/><rect x="220" y="20" width="60" height="90" class="panel"/><path d="M150 14V116" class="probe"/>${[35,65,95].map(y=>`<circle cx="105" cy="${y}" r="7" fill="#fff"/><path d="M116 ${y}h75" class="flow"/>`).join('')}${T(50,130,'ánodo','sm')}${T(50,145,'grafito','xs')}${T(250,130,'cátodo','sm')}${T(250,145,'LFP','xs')}${T(150,132,'separador','xs')}`,'Celda de litio durante la descarga'),'Una mecedora de iones','Al descargar, los iones de litio cruzan de un lado a otro por dentro. Los electrones no pueden cruzar el separador y dan la vuelta por el circuito: esa es la corriente útil. Al cargar, todo va al revés.'),
  X(ca(['Ánodo','Grafito'],['Cátodo','LFP o NMC'],['Electrolito','Líquido inflamable que deja pasar iones'],['Separador','Lámina que evita el contacto']),'Cuatro piezas','Si el separador falla, ánodo y cátodo se tocan: cortocircuito interno.'),
@@ -39,7 +39,7 @@ const B4=[
  Ch('Una celda siempre es la más baja al descargar y la más alta al cargar. ¿Qué sugiere?',['Menos capacidad o más resistencia interna','Falta de equilibrado simple','Un sensor de irradiancia'],'Si solo estuviera desequilibrada, sería baja en los dos casos.'),
  Ch('¿Y si es la más baja siempre, cargando y descargando?',['Desequilibrio, o error de medida de esa celda','Exceso de capacidad','Está perfecta'],'Se contrasta la medida y se sigue su evolución tras equilibrar.'),
  V('Una dispersión de 200 mV al 3 % de SoC siempre es una avería.',false,'En los extremos la curva cae a plomo y las diferencias se amplifican.')]}]},
-{n:'El sistema de almacenamiento',d:'PCS, refrigeración, seguridad y negocio',eq:['bateria'],st:'Laborelec BESS: arquitectura, seguridad, operación y negocio; cursos de técnico BESS',lessons:[
+{n:'El sistema de almacenamiento',d:'PCS, refrigeración, seguridad y negocio',mis:['frio','gas'],eq:['bateria'],st:'Laborelec BESS: arquitectura, seguridad, operación y negocio; cursos de técnico BESS',lessons:[
 {id:'bs1',n:'La arquitectura completa',ex:[
  X(fl('Celda','Módulo o pack','Rack','Contenedor','PCS','Transformador','Red'),'Siete niveles','Cuando salte una alarma, pregunta primero en qué nivel está. El número de rack y de pack te lleva al sitio exacto.'),
  X(tb(['Sigla','Mira','Decide'],['BMS','Celdas, packs, racks','Si es seguro'],['PCS','CC y CA','Cómo convertir'],['EMS','Red, precio, SoC','Cuándo y cuánto'],['TMS','Temperaturas','Refrigerar o calentar'],['FSS','Gas, humo, calor','Alarma, ventilación y, según variante, extinción']),'Cinco cerebros','Un problema de comunicación entre ellos puede parar un sistema sano.'),

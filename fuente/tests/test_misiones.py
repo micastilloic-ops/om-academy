@@ -42,8 +42,24 @@ async def run(w,h):
             exp='Misión practicada' if m in ('aislamiento','limite','mt') else 'Misión dominada'
             ok(f'{m}: completa ({exp})',exp in t,t[:120])
             ok(f'{m}: sin desbordamiento',await ev('document.documentElement.scrollWidth')<=w)
-        await ev("location.hash='misiones'");await pg.wait_for_timeout(50)
-        ok('5 dominadas','5 de 8' in await ev('app.textContent'))
+        for m,v,k in (('rack',{'o':1000,'l':50},(0,1,2)),('celda',{'m':3.45,'d':150},(0,1,2)),('frio',{'k':36,'q':120},(0,1,2)),('gas',None,())):
+            await ev(f"location.hash='m-{m}'");await pg.wait_for_timeout(50);await pg.click('#pr button[data-i="0"]');await pg.click('#body .next')
+            if v:
+                for a,b_ in v.items(): await ev(f"(()=>{{let e=document.querySelector('#c-{a}');e.value={b_};e.dispatchEvent(new Event('input'))}})()")
+            else:
+                for i in range(4): await pg.click(f'#pool button[data-i="{i}"]')
+            ok(m+': objetivo alcanzable',await pg.locator('#body .next').count()==1)
+            if w==390: await pg.screenshot(path=f'/tmp/b_{m}.png')
+            await pg.click('#body .next');await pg.click('#body .next')
+            for i in range(3): await solve(pg)
+            if k:
+                await pg.click('#concl button[data-c="0"]');ok(m+': pide pruebas','aún no tienes' in await pg.text_content('#concl .fb'))
+                for i in k: await pg.click(f'.ev[data-i="{i}"]')
+                await pg.click('#concl button[data-c="0"]');await pg.click('#body .next')
+            await pg.fill('#note','Explico lo que he visto, con hora, alcance y lo que falta.');await pg.click('#cmp');await pg.check('[data-k="0"]');await pg.click('#end');t=await ev('app.textContent')
+            ok(m+': completa',('Misión practicada' if k else 'Misión dominada') in t,t[:100]);ok(m+': sin desbordamiento',await ev('document.documentElement.scrollWidth')<=w)
+        await ev("(()=>{delete M.m.gas;saveM()})()");await ev("location.hash='misiones'");await pg.wait_for_timeout(50)
+        ok('5 dominadas','5 de 12' in await ev('app.textContent'))
         await ev('window.omClockOffset=3*864e5');await ev("location.hash='repaso'");await pg.wait_for_timeout(50)
         for i in range(5): await solve(pg)
         ok('repaso consolida',await ev("Object.values(M.m).filter(s=>s.level===2).length")==5)

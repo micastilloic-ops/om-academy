@@ -34,7 +34,7 @@ else if(E.y>4.5&&E.y<5.5){sp=.8;gl=40.;}
 else if(E.y>5.5&&E.y<6.5){vec2 q=floor(U*vec2(26.,18.));b=mix(b,vec3(.85,.62,.25),step(.82,h2(q))*.55);b=mix(b,vec3(.05),step(.93,h2(q+7.)));}
 else if(E.y>6.5&&E.y<7.5){float s=step(.5,fract(U.y*6.));b*=.82+.18*s;}
 else if(E.y>7.5&&E.y<8.5){b*=.80+.20*smoothstep(.1,.5,abs(fract((abs(n.x)>.5?W.z:W.x)*2.6)-.5));}
-else if(E.y>8.5){float w=step(.5,fract(U.x*9.));b*=.62+.5*w;sp=.6;}
+else if(E.y>8.5&&E.y<9.5){float w=step(.5,fract(U.x*9.));b*=.62+.5*w;sp=.6;}
 if(back&&clip.w<900.){O=vec4(mix(C.rgb,vec3(1.,.55,.15),.18)*(.78+.12*step(.5,fract((W.x+W.y+W.z)*5.))),1.);return;}
 float l=max(dot(n,sun),0.)*shade();vec3 c=b*(amb*(.62+.38*n.y)+sunc*l)+sunc*sp*l*pow(max(dot(n,normalize(sun+v)),0.),gl);c+=b*.10*max(dot(n,v),0.);c+=vec3(.25,.36,.6)*pow(1.-max(dot(n,v),0.),4.)*.22;if(E.y>2.5&&E.y<3.5)c=C.rgb*1.15;
 if(sel>.5){if(abs(id-sel)<.5)c=mix(c,vec3(1.,.55,.12),.34+.16*sin(time*5.))+vec3(.2,.1,0.);else if(ghost>.5)c*=.42;}

@@ -1,7 +1,7 @@
 'use strict';
 /* O&M Academy v7: rutas con historial, ruta desde cero y módulos visuales nuevos. Datos simulados salvo donde se cita fuente. */
 const v7=load('omV7',{safety:false,symbols:0,strings:[],faults:[],logs:0,sg:[]}),saveV7=()=>store('omV7',v7)
-let setRoute=h=>{if(location.hash.slice(1)!==h)history.pushState(null,'',h?'#'+h:location.pathname+location.search)}
+const HASH0=location.hash;let setRoute=h=>{if(location.hash.slice(1)!==h)history.pushState(null,'',h?'#'+h:location.pathname+location.search)}
 const $q=s=>app.querySelector(s),$a=s=>[...app.querySelectorAll(s)]
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function page(html,nav=0){view(nav,'<div class="read v7">'+html+'</div>')}
