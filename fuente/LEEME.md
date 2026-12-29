@@ -1,4 +1,4 @@
-# O&M Academy v22
+# O&M Academy v23
 
 Ejecutar: `cd dist && python3 -m http.server 8000 --bind 127.0.0.1` y abrir http://127.0.0.1:8000/
 
@@ -56,6 +56,7 @@ Cuatro revisores (agentes de Claude, no personas) leyeron el temario por especia
 - `motor3d.js`: motor propio en WebGL 2, sin dependencias ni conexión. `equipos3d.js`: cinco equipos con piezas, averías y retos. `planta3d.js`: planta, seguidores, energía y dron.
 - Disposición de piezas y temperaturas didácticas: no son planos ni datos de fabricante.
 - `real3d.js` (v22): aspecto realista de la planta. Atmósfera calculada, nubes, reflejos, materiales metal/rugosidad, dos mapas de sombra y oclusión ambiental. Baja la resolución si el móvil va lento y, si aun así no puede, vuelve al dibujo anterior. La vista térmica no cambia.
+- `inversor3d.js` (v23): inversor según fotos de un equipo real y guía `#inv-dentro`. `vis` indica si cada pieza está identificada, es probable o no se ve. La foto (`dist/sg350.jpg`) solo va en la versión web: no se sube a este repositorio público. Sin ella sale un dibujo.
 - `python3 tests/test_3d.py` recorre todas las piezas y averías tocando el modelo.
 
 ## Vega, la tutora (`vega.js`, `vega.css`, chat en `sol.js`)

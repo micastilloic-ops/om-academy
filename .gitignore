@@ -1,3 +1,4 @@
 *.pem
 __pycache__/
 fuente/android/web/
+fuente/dist/sg350.jpg
