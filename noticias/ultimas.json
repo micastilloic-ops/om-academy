@@ -1,5 +1,187 @@
 [
  {
+  "fecha": "2026-12-29",
+  "items": [
+   {
+    "cat": "O&M y averías",
+    "d": "2026-12-28",
+    "f": "pv magazine Global, vía Now.Solar",
+    "les": "re3",
+    "por": "La noticia señala que pesa más el nodo de conexión que el mercado nacional. Lo que añado: guarda el registro de consignas del PPC con su hora. Sin él, un recorte de red puede parecer una avería y estropear el PR y la disponibilidad del informe.",
+    "r": "Entre enero y agosto se recortaron 3,47 TWh solares por restricciones técnicas, frente a 1,51 TWh un año antes, según datos de Red Eléctrica analizados por Pexapark. Badajoz es el punto más afectado y Sevilla pasa a ser el segundo. Wood Mackenzie calcula que algunos nodos de Extremadura y Murcia superan el 25 % de recorte no compensado. También prevé que el total se estabilice en 2027-2028 si avanza el control dinámico de tensión.",
+    "t": "Los recortes a la solar por restricciones de red suben un 130 % en España",
+    "url": "https://now.solar/2026/12/29/solar-curtailment-in-spain-jumps-130-as-grid-congestion-shifts-south-pv-magazine-global/"
+   },
+   {
+    "cat": "Baterías",
+    "d": "2026-12-28",
+    "f": "Energías Renovables",
+    "les": "re1",
+    "por": "La noticia no dice qué equipos se instalarán ni si formarán red. Lo que añado: en una isla pequeña, la batería vale por su rapidez. En un sistema así son críticos los ajustes de frecuencia del PCS, el SoC de reserva y las pruebas de respuesta.",
+    "r": "El Gobierno de Canarias las contrata por la vía de emergencia: 12 MW a Grupo Pérez Moreno y 4 MW a Endesa, con unos 30 MWh en total. Irán junto a la central de Los Guinchos y en el Valle de Aridane. Deben actuar en milisegundos si falla un grupo térmico. La isla sufrió un apagón total el 2 de noviembre. La puesta en marcha se prevé para 2027.",
+    "t": "La Palma tendrá 16 MW de baterías de emergencia para reducir los apagones",
+    "url": "https://www.energias-renovables.com/almacenamiento/la-palma-se-dotar--de-16-20261228"
+   },
+   {
+    "cat": "Normativa",
+    "d": "2026-12-24",
+    "f": "ESS News",
+    "les": "ec2",
+    "por": "No afecta a plantas en España. Lo que añado: si das soporte en Alemania, la fecha de puesta en marcha gana valor económico. Conviene tener bien archivadas las actas y la documentación.",
+    "r": "El regulador ha cerrado la reforma de los cargos de red. Las instalaciones de generación de más de 30 kW pagarán por la capacidad contratada, con una estimación de 4 a 7 €/kW al año. Las que ya existen quedan exentas 20 años desde su puesta en marcha. Las baterías con decisión final de inversión antes del 31 de diciembre de 2026 conservan la protección transitoria. La patronal del almacenamiento BVES cree que falta seguridad sobre cómo demostrarlo.",
+    "t": "Alemania cobrará por inyectar a la red desde 2029 y mantiene el plazo para baterías",
+    "url": "https://www.ess-news.com/2026/12/24/germany-finalizes-grid-tariff-reform-keeps-battery-storage-deadline/"
+   },
+   {
+    "cat": "España y mercado",
+    "d": "2026-12-28",
+    "f": "Energías Renovables",
+    "les": "ec1",
+    "por": "Lo que añado: con precios altos, cada hora parada cuesta más, aunque en enero haya poca irradiancia. Al ordenar las averías pendientes, mira los euros perdidos y no solo los MWh. Si la planta tiene un PPA a precio fijo, el efecto será otro.",
+    "r": "Sería más del doble que en enero de 2026, según Tempos Energía. La consultora lo atribuye al gas caro y a la falta de viento: en diciembre sopló un tercio menos que en noviembre. Para el conjunto de 2027 calcula una media de 78 €/MWh en el mercado diario. Es una previsión y depende mucho del precio del gas.",
+    "t": "Una consultora prevé que la luz arranque enero por encima de 150 €/MWh",
+    "url": "https://www.energias-renovables.com/panorama/la-luz-en-enero-del-27-costar-20261228"
+   },
+   {
+    "cat": "Sungrow y fabricantes",
+    "d": "2026-12-24",
+    "f": "The Manila Times (comunicado de Sungrow)",
+    "les": "bs2",
+    "por": "Es un equipo comercial e industrial, no un PowerTitan. Lo que añado: 200 ms son unos diez ciclos de red. Motores con variador pueden aguantarlo, pero un PLC o un servidor sin SAI quizá no: pregunta siempre qué cargas hay detrás.",
+    "r": "La demostración se hizo en una fábrica con una batería de 125 kW y 257 kWh, un inversor fotovoltaico de 10 kW, un generador diésel de 100 kVA y el controlador GridBox 100. Según el fabricante, las cargas probadas siguieron funcionando al cortar la red. Al volver, el equipo comprobó fase, tensión y frecuencia antes de reconectar. Es un comunicado de la empresa, sin verificación independiente.",
+    "t": "Sungrow prueba en Tailandia el paso de red a isla en 200 ms con un PowerStack",
+    "url": "https://manilatimes.net/2026/12/24/tmt-newswire/pr-newswire/sungrow-demonstrates-seamless-switching-to-ensure-uninterrupted-power-in-thailand/2497173"
+   },
+   {
+    "cat": "Seguridad",
+    "d": "2026-12-28",
+    "f": "ESS News",
+    "les": "",
+    "por": "Lo que añado: la lección sirve para cualquier planta. Un defecto anotado en una inspección y sin cerrar no protege a nadie. Ponle responsable y fecha, y para el trabajo si el riesgo sigue ahí.",
+    "r": "Ocurrió el 31 de julio en una planta de aire comprimido de 1,05 GW, no de baterías. Cayeron unos 50 m³ de roca sobre un equipo de diez personas; seis quedaron heridas. El informe oficial, publicado en diciembre, cita fracturas ocultas, retraso al colocar los soportes y vibraciones sin vigilar en tiempo real. La empresa del proyecto había visto desprendimientos ese mismo mes, pero no se aseguró de que se corrigieran.",
+    "t": "China detalla los fallos tras un derrumbe con 4 muertos en una obra de almacenamiento",
+    "url": "https://www.ess-news.com/2026/12/28/safety-lapses-cited-in-fatal-collapse-at-1-05-gw-caes-project-in-china/"
+   },
+   {
+    "cat": "Tecnología",
+    "d": "2026-10-13",
+    "f": "pv magazine Global, vía Now.Solar",
+    "les": "ce6",
+    "por": "Es un ensayo acelerado con muestras pequeñas: no predice lo que pierde una planta real. Lo que añado: ante una sospecha de PID, apunta también el encapsulante del módulo y la posición en el string, y confirma con curva I-V y electroluminiscencia.",
+    "r": "Es un estudio del CEA francés, contado en octubre. Ensayó minimódulos PERC de vidrio-vidrio durante 96 horas a 85 °C y 85 % de humedad. A 3.000 V, la cara trasera perdió un 23,6 % de potencia con encapsulante TPO, un 21,7 % con EVA y un 4,6 % con POE. Con ionómero aparecieron además descargas parciales que causaron cavidades y delaminación.",
+    "t": "Para leer con calma: qué le hace al módulo subir la tensión por encima de 1.500 V",
+    "url": "https://now.solar/2026/10/13/study-identifies-new-pid-degradation-mechanism-in-medium-voltage-pv-modules-pv-magazine-global/"
+   }
+  ],
+  "num": {
+   "f": "Utopia.de",
+   "t": "de rendimiento pierde al año, de media, una instalación fotovoltaica en Alemania, según un estudio de la universidad BTU con unos 1,25 millones de instalaciones y hasta 16 años de datos. Se publicó esta primavera.",
+   "url": "https://utopia.de/news/gute-nachrichten-fuer-die-energiewende-solaranlagen-halten-laenger-als-gedacht-v3_918871/",
+   "v": "0,59 %"
+  },
+  "pal": {
+   "les": "ce6",
+   "p": "PID",
+   "x": "Son las siglas en inglés de degradación inducida por potencial. Aparece cuando hay mucha tensión entre las celdas y el marco o el vidrio, y empeora con calor y humedad. El módulo pierde potencia sin daño visible, y a veces recupera una parte."
+  }
+ },
+ {
+  "fecha": "2026-12-28",
+  "items": [
+   {
+    "cat": "Normativa",
+    "d": "2026-12-23",
+    "f": "ESS News",
+    "les": "mt2",
+    "por": "Según la noticia, el operador podrá pedir una hora de entrega con tres horas de aviso, y se aprueba si falta menos del 5 %. Lo que añado: la disponibilidad pasa a ser dinero, así que conviene planificar el preventivo fuera de las horas de estrés, que se avisan con seis semanas.",
+    "r": "El procedimiento, firmado por el Ministerio el 27 de noviembre, admite baterías que aporten al menos 1 MW firme; las más pequeñas entran agregadas. La potencia firme dependerá de la potencia máxima y de la duración de descarga. El cumplimiento se mide con la disponibilidad media en las horas de estrés, que serán entre el 5 y el 10 % del año. El artículo no da fecha para la subasta.",
+    "t": "España fija cómo se medirá la potencia firme de las baterías en el mercado de capacidad",
+    "url": "https://www.ess-news.com/2026/12/23/spain-defines-firm-capacity-rules-for-batteries-in-new-capacity-market/"
+   },
+   {
+    "cat": "O&M y averías",
+    "d": "2026-12-23",
+    "f": "pv magazine Global, vía Now.Solar",
+    "les": "av2",
+    "por": "La noticia no dice en qué posición estaban los seguidores ni cuánto cuesta la reparación. Lo que añado: revisa si tu planta tiene posición de defensa contra granizo y cuántos módulos de repuesto guarda. Tras una granizada, un cristal intacto no descarta microgrietas; la electroluminiscencia ayuda a verlas.",
+    "r": "La tormenta cayó el 7 de diciembre sobre El Quemado, en Mendoza, con más de 511.000 módulos bifaciales. El Gobierno provincial habla del 70 % de los paneles afectados y la empresa, YPF Luz, de alrededor del 60 %. La producción media diaria pasó de 2.517 a 709 MWh. La empresa ya sustituye módulos con su propio stock y espera recuperar toda la capacidad en el primer trimestre de 2027.",
+    "t": "El granizo daña cerca del 70 % de una planta solar de 305 MW en Argentina",
+    "url": "https://now.solar/2026/12/23/hail-damages-up-to-70-of-panels-at-305-mw-argentine-solar-park-pv-magazine-global/"
+   },
+   {
+    "cat": "Baterías",
+    "d": "2026-12-23",
+    "f": "Energía Estratégica",
+    "les": "ba2",
+    "por": "El artículo no nombra al fabricante. Lo que añado: 37,5 MWh a 50 MW son unos 45 minutos a plena potencia, así que es una batería de respuesta rápida. El orden de las pruebas es un buen guion para cualquier puesta en marcha: primero seguridad, auxiliares y protecciones; al final, la respuesta ante fallos de red.",
+    "r": "El sistema de Es Mercadal tiene 50 MW y 37,5 MWh. No está pensado para vender energía, sino como un activo más de la red: responderá de forma automática si falla un enlace submarino. Ya se han probado la seguridad, los servicios auxiliares y las protecciones. Las pruebas funcionales finales empiezan a principios de 2027 y la entrada en servicio se espera en primavera.",
+    "t": "Red Eléctrica termina la obra de su batería de 50 MW en Menorca",
+    "url": "https://www.energiaestrategica.com/energiaestrategica/es/notes/red-electrica-de-espana-culmina-las-obras-de-50-mw-bess-como-activo-de-transporte-y-preve-su-entrada-en-servicio-en-2027"
+   },
+   {
+    "cat": "España y mercado",
+    "d": "2026-12-22",
+    "f": "Review Energy",
+    "les": "mt1",
+    "por": "Lo que añado: que el país produzca más no dice nada de tu planta. Para saber si ha tenido un buen año, compárala con su irradiancia y descuenta la energía limitada por consigna.",
+    "r": "Red Eléctrica estima que cerrará el año con casi 61 TWh, el 21,3 % del total y un 19,9 % más que en 2025. La eólica queda en el 20,5 % y la nuclear en el 18,8 %. Las renovables suman el 55,6 %. Son datos provisionales, con medidas hasta el 17 de diciembre.",
+    "t": "La fotovoltaica será en 2026 la primera fuente de electricidad en España",
+    "url": "https://www.review-energy.com/solar/espana-cierra-2026-con-la-fotovoltaica-al-frente-del-mix-electrico-y-un-55-6-de-generacion-renovable"
+   },
+   {
+    "cat": "Baterías",
+    "d": "2026-12-22",
+    "f": "ESS News",
+    "les": "bs5",
+    "por": "Es un índice, no lo que cobra una planta concreta. Lo que añado: si parte del ingreso viene de regulación, una batería que no sigue bien la consigna o informa mal de su SoC pierde dinero aunque no tenga alarmas.",
+    "r": "Es el valor de noviembre del índice de esta consultora, un 3,5 % más que en octubre. Los precios de la banda de regulación secundaria (aFRR) subieron un 26 % y compensaron una caída del 23 % en el margen del mercado diario. Portugal bajó un 14,5 %, hasta 586.000 €. El artículo no explica la metodología del índice.",
+    "t": "Una batería de dos horas en España: 474.000 €/MW al año, según Clean Horizon",
+    "url": "https://www.ess-news.com/2026/12/22/spanish-bess-revenues-rise-3-5-to-e474000-mw-year/"
+   },
+   {
+    "cat": "Sungrow y fabricantes",
+    "d": "2026-12-23",
+    "f": "Solar Power World",
+    "les": "bs4",
+    "por": "Es información del fabricante y habla del PowerTitan 3.0: no la des por válida para otros modelos. Lo que añado: ese resultado depende de mantener las condiciones del diseño, así que en las rondas vigila distancias, juntas de puertas y ventilación.",
+    "r": "Según el fabricante, el contenedor en llamas rozó los 1.260 °C y el fuego no pasó a los equipos vecinos. La prueba incluyó también el conjunto de media tensión. La empresa lo atribuye a la separación, el aislamiento, la ventilación y el diseño de las puertas. Lo cuenta un directivo en un pódcast patrocinado por la propia Sungrow.",
+    "t": "Sungrow explica su ensayo de incendio a gran escala con el PowerTitan 3.0",
+    "url": "https://www.solarpowerworldonline.com/2026/12/solar-spotlight-ess-large-scale-fire-testing/"
+   },
+   {
+    "cat": "Tecnología",
+    "d": "2026-12-21",
+    "f": "ESS News",
+    "les": "ba1",
+    "por": "Los ciclos son un dato del fabricante, sin confirmar en campo. El medio señala que la planta permitirá comparar rendimiento y consumo de calefacción en invierno. Lo que añado: otra química pide otros límites de tensión y otro ajuste del BMS; no sirven los valores de LFP.",
+    "r": "Van a una planta de 100 MW y 400 MWh en Hebei, donde el sodio pone 10 MW y 40 MWh; el resto es LFP de Envision. La oferta de CATL fue de 1.035 yuanes por kWh, frente a 518 de la parte LFP, aunque el pedido de LFP es nueve veces mayor y no son precios comparables sin más. CATL declara hasta 15.000 ciclos.",
+    "t": "CATL entrega en China sus primeras baterías de sodio para almacenamiento",
+    "url": "https://www.ess-news.com/2026/12/21/catl-ships-its-first-sodium-ion-storage-systems-in-china/"
+   },
+   {
+    "cat": "Normativa",
+    "d": "2026-12-15",
+    "f": "Autonoción",
+    "les": "re2",
+    "por": "Lo que añado: comprueba en qué modalidad está cada planta y si el PPC sigue bien la consigna de reactiva. Un inversor parado, un contador mal ajustado o una comunicación caída pueden acabar en penalización.",
+    "r": "Es cerca del 40 % de las que podrían hacerlo, según datos de Red Eléctrica a primeros de diciembre que recoge este repaso del día 15. La cifra agrupa todas las renovables y no separa la solar. El artículo sitúa el 1 de marzo de 2027 el inicio de la consigna fija para instalaciones de 1 MW o más sin comunicaciones en tiempo real.",
+    "t": "Para leer con calma: 16,5 GW renovables ya controlan la tensión en tiempo real",
+    "url": "https://www.autonocion.com/solares-control-tension-plantas-fotovoltaicas-centrales-gas-red-electrica/"
+   }
+  ],
+  "num": {
+   "f": "BOE",
+   "t": "cobra una instalación por la reactiva que aporta siguiendo consignas de tensión en tiempo real mientras produce. Si incumple, la penalización es 1,2 veces esa cifra.",
+   "url": "https://www.boe.es/boe/dias/2026/07/10/pdfs/BOE-A-2026-15127.pdf",
+   "v": "2 €/Mvarh"
+  },
+  "pal": {
+   "les": "bs5",
+   "p": "potencia firme",
+   "x": "Es la potencia con la que el sistema puede contar en los momentos más difíciles, no la que pone en la placa. En una batería depende de cuántas horas puede descargar: a igual potencia, una de cuatro horas aporta más firmeza que una de una hora. Se calcula multiplicando la potencia por un coeficiente de firmeza."
+  }
+ },
+ {
   "fecha": "2026-12-27",
   "items": [
    {
