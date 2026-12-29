@@ -26,5 +26,6 @@ def main(v,repo,notas=''):
     p=paquete(v);sha=hashlib.sha256(p.encode()).hexdigest();s=clave().sign(f'om-academy|{v}|{NATIVO}|{sha}'.encode(),padding.PKCS1v15(),hashes.SHA256()).hex()
     a=pathlib.Path(repo)/'app';a.mkdir(parents=True,exist_ok=True)
     if (a/'paquete.json').exists() and '--clave-nueva' not in sys.argv:
-        if modulo() not in (a/'paquete.json').read_text():sys.exit('Esta clave no es la que conocen las apps instaladas. No se ha publicado nada.');(a/'paquete.json').write_text(p);(a/'version.json').write_text(json.dumps(dict(v=v,nativo=NATIVO,sha=sha,firma=s,notas=notas),ensure_ascii=False)+'\n');print('versión',v,len(p)//1024,'KB',sha[:12])
+        if modulo() not in (a/'paquete.json').read_text():sys.exit('Esta clave no es la que conocen las apps instaladas. No se ha publicado nada.')
+    (a/'paquete.json').write_text(p);(a/'version.json').write_text(json.dumps(dict(v=v,nativo=NATIVO,sha=sha,firma=s,notas=notas),ensure_ascii=False)+'\n');print('versión',v,len(p)//1024,'KB',sha[:12])
 if __name__=='__main__':main(int(sys.argv[1]),sys.argv[2],*[x for x in sys.argv[3:4] if x[:2]!='--'])
