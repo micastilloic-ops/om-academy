@@ -1,5 +1,101 @@
 [
  {
+  "fecha": "2026-12-30",
+  "items": [
+   {
+    "cat": "Sungrow y fabricantes",
+    "t": "Los inversores chinos, bajo la lupa de la UE: balance de un año de cambios",
+    "r": "PV Tech repasa 2026. La Comisión propuso en enero poder excluir a proveedores de alto riesgo, y en mayo el Banco Europeo de Inversiones limitó la financiación de proyectos con equipos de países de alto riesgo. Más del 60 % de los inversores que importa Europa han venido de China. Sungrow anunció en febrero una fábrica en Polonia de 230 millones de euros, para 20 GW de inversores y 12,5 GWh de baterías, con plena producción prevista en 2027.",
+    "por": "El artículo dice que la UE estudia evaluar proveedor a proveedor, no por país: aún no hay nada cerrado. Lo que añado: para el parque ya instalado, lo práctico es tener al día el inventario de repuestos críticos, las versiones de firmware y quién tiene acceso remoto.",
+    "f": "PV Tech",
+    "url": "https://www.pv-tech.org/pv-review-2026-global-inverter-industry-policy-upheaval-regional-reshoring/",
+    "d": "2026-12-29",
+    "les": "av5"
+   },
+   {
+    "cat": "Seguridad",
+    "t": "Incendios en baterías: un experto apunta a los sistemas auxiliares y a la gestión",
+    "r": "Lo firma un profesor de la Universidad del Sur de California. Sostiene que muchos fallos nacen en el control, el cableado, la refrigeración, la extinción o el montaje, y no en las celdas. Cita datos del instituto EPRI: 24 incendios o explosiones en el mundo en 2025, y un 22 % de los casos analizados que nunca se hicieron públicos. También según EPRI, la frecuencia por capacidad instalada es muy inferior a la de 2018.",
+    "por": "Es un artículo de opinión experta, y varias de las causas que comenta siguen sin publicarse. Lo que añado: entrada de agua, fugas, conexiones flojas y detectores anulados se ven en una ronda. Si se modifica la extinción o la refrigeración, pide una prueba antes de dar el equipo por bueno.",
+    "f": "The Conversation, vía Prescott eNews",
+    "url": "https://prescottenews.com/2026/12/26/why-grid-scale-battery-storage-locations-explode-and-burn-the-conversation",
+    "d": "2026-12-26",
+    "les": "bs4"
+   },
+   {
+    "cat": "O&M y averías",
+    "t": "Bifaciales: un modelo de potencia demasiado simple puede ocultar pérdidas reales",
+    "r": "Investigadores de Pakistán y Turquía analizaron unas 185.000 medidas de seis módulos en Dinamarca, durante casi un año. Con el modelo más completo, una luz trasera muy desigual iba unida a un 1,03 % menos de potencia de lo esperado. Los modelos sencillos daban la conclusión contraria. El error típico del mejor modelo era del 4,6 %, mayor que el efecto medido.",
+    "por": "Son solo seis módulos en un sitio, así que no sirve como factor de pérdidas para tu planta. Lo que añado: antes de abrir una reclamación por bajo rendimiento, comprueba que el modelo incluye la temperatura del módulo y la irradiancia trasera, y compara con strings vecinos.",
+    "f": "pv magazine Global, vía Now.Solar",
+    "url": "https://now.solar/2026/12/29/power-models-may-underestimate-losses-in-bifacial-solar-modules-pv-magazine-global/",
+    "d": "2026-12-29",
+    "les": "av4"
+   },
+   {
+    "cat": "Normativa",
+    "t": "La CNMC baja un 4,2 % de media los peajes de electricidad para 2027",
+    "r": "La resolución salió ayer en el BOE y se aplica desde el 1 de enero. Bajan para los hogares y para la mayoría de la industria; la excepción es el peaje 6.3 TD, que sube. La retribución del transporte crece un 9,1 %, hasta 1.390 millones de euros, y la de la distribución baja un 2,3 %, hasta 5.660 millones.",
+    "por": "La noticia no detalla efectos para generación ni almacenamiento. Lo que añado: los peajes son solo una parte de la factura. Si calculas el ahorro de un autoconsumo o el coste de los servicios auxiliares, actualiza las tarifas a partir de enero.",
+    "f": "Energías Renovables",
+    "url": "https://www.energias-renovables.com/panorama/la-cnmc-aprueba-los-precios-de-los-20261229",
+    "d": "2026-12-29",
+    "les": "ec2"
+   },
+   {
+    "cat": "Baterías",
+    "t": "Los ingresos simulados de una batería en Alemania caen un 40 % en noviembre",
+    "r": "Es una simulación de suena, empresa que vende optimización, para un sistema de 10 MW y 20 MWh. Combinando mercados salen 10.600 €/MW en el mes, el valor más bajo desde febrero. El precio medio diario subió cerca de un 40 %, pero la diferencia entre horas caras y baratas se estrechó un 13 %. La banda de regulación secundaria a bajar (aFRR) cayó un 77 %.",
+    "por": "La batería vive de la diferencia de precios, no de que la luz esté cara. Lo que añado: cuando el ingreso cambia tanto de un mes a otro, el número de ciclos también puede cambiar. Revisa los ciclos y la energía acumulada frente a los límites de la garantía.",
+    "f": "ESS News",
+    "url": "https://www.ess-news.com/2026/12/29/battery-revenues-in-november/",
+    "d": "2026-12-29",
+    "les": "bs5"
+   },
+   {
+    "cat": "Baterías",
+    "t": "La griega PPC se quedará con 2 GWh de baterías de Metlen en el sureste de Europa",
+    "r": "Son unos 1.000 MW y 2.000 MWh, que pasarán por completo a PPC en el primer semestre de 2027. El acuerdo original, de marzo, cubría Rumanía, Bulgaria e Italia. Las obras están avanzadas y algunas plantas ya terminadas esperan la conexión a red. No se han publicado el precio ni el reparto por países.",
+    "por": "Lo que añado: una batería terminada que espera conexión también necesita cuidados. Hay que vigilar el SoC de almacenaje, mantener alimentados los auxiliares y la climatización, y aclarar por escrito cuándo empieza a contar la garantía.",
+    "f": "ESS News",
+    "url": "https://www.ess-news.com/2026/12/29/ppc-to-acquire-2-gwh-of-metlen-batteries-in-southeastern-europe/",
+    "d": "2026-12-29",
+    "les": "mt4"
+   },
+   {
+    "cat": "Tecnología",
+    "t": "Granizo: ningún módulo probado por FM aguantó impactos de más de 32 julios",
+    "r": "Es, más o menos, la energía de una piedra de 5 cm. Lo cuenta FM, que ha publicado en 2026 un mapa mundial de riesgo de granizo. Los módulos grandes con vidrio fino pueden ser más vulnerables. El artículo cita además un estudio que ve más granizo muy grande en zonas de Europa, entre ellas el noreste de España.",
+    "por": "Según el artículo, inclinar los módulos con el seguidor para apartarlos de la tormenta puede reducir los daños. Lo que añado: comprueba si tu planta tiene esa posición de defensa, quién la activa y con qué aviso, y pruébala antes de la temporada de tormentas.",
+    "f": "pv magazine Global, vía Now.Solar",
+    "url": "https://now.solar/2026/12/25/why-hail-risk-matters-for-solar-projects-worldwide-pv-magazine-global/",
+    "d": "2026-12-25",
+    "les": "so3"
+   },
+   {
+    "cat": "Normativa",
+    "t": "Para leer con calma: controlar la tensión también se paga cuando la planta no produce",
+    "r": "El artículo es del 3 de diciembre y explica las tarifas vigentes desde el 1 de noviembre. En horas sin producción, seguir consignas en tiempo real se paga a 5 €/Mvarh más una pequeña parte ligada al precio del mercado. Hay además un pago de 2,7 € por MW y día si el cumplimiento mensual llega al 50 %. Con consigna fija, que arranca el 1 de marzo de 2027, ese pago es de 0,7 €.",
+    "por": "Lo que añado: para cobrar de noche, los inversores tienen que poder dar reactiva sin sol y el PPC debe seguir activo. Comprueba que la función está habilitada, y ten en cuenta que esas horas extra también suman consumo y uso a los equipos.",
+    "f": "El Periódico de la Energía",
+    "url": "https://elperiodicodelaenergia.com/las-renovables-ya-cobran-mas-por-controlar-la-tension-16-5-gw-habilitados-y-nuevas-tarifas-desde-noviembre",
+    "d": "2026-12-03",
+    "les": "in3"
+   }
+  ],
+  "num": {
+   "v": "1 de 1.000",
+   "t": "es, aproximadamente, la probabilidad de que un contenedor de baterías arda o explote en un año, según un informe de EPRI de octubre. Se parece a la de un gran transformador de aceite de subestación.",
+   "f": "The Conversation, vía Prescott eNews",
+   "url": "https://prescottenews.com/2026/12/26/why-grid-scale-battery-storage-locations-explode-and-burn-the-conversation"
+  },
+  "pal": {
+   "p": "bifacialidad",
+   "x": "Es la relación entre la potencia que da la cara trasera de un módulo y la que da la delantera, medidas con la misma luz. Si es del 80 %, la trasera rinde ocho décimas partes de lo que rinde la delantera. Lo que se gana en campo depende además del suelo, la altura y las sombras de la estructura.",
+   "les": "ce5"
+  }
+ },
+ {
   "fecha": "2026-12-29",
   "items": [
    {
