@@ -1,4 +1,4 @@
-# O&M Academy v23
+# O&M Academy v24
 
 Ejecutar: `cd dist && python3 -m http.server 8000 --bind 127.0.0.1` y abrir http://127.0.0.1:8000/
 
@@ -62,7 +62,9 @@ Cuatro revisores (agentes de Claude, no personas) leyeron el temario por especia
 ## Vega, la tutora (`vega.js`, `vega.css`, chat en `sol.js`)
 - Al preguntar, envía a Claude la pregunta, la conversación reciente y el contenido de la pantalla. Usa la cuenta de Claude de quien pregunta y pide permiso la primera vez.
 - Las normas de Vega están en `RULES`. La conversación se guarda solo en la pestaña.
-- En la copia local (este ZIP) no hay conexión con Claude: Vega busca la explicación del curso que mejor encaja.
+- `charla.js` (v24): sin conexión con Claude, respuestas escritas a mano (`FAQ`) y buscador del curso. No genera texto.
+- En la app instalada, botón «Conexión»: cada persona puede poner su clave de la API de Claude (pago por uso). Se guarda en `omVegaClave`, solo en ese móvil, y solo va a api.anthropic.com. Nunca se incluye una clave en el código.
+- `python3 tests/test_charla.py`, con el servicio simulado.
 - `vega.js` modela y anima el personaje (diseño propio) con WebGL, sin librerías. Si el dispositivo no lo admite, sale un retrato fijo. API: `Vega.crea('cara'|'busto'|'cuerpo')`, `Vega.gesto(nombre, segundos)`.
 - `reto.js`: página `#vega`, reto `#reto` de 60 segundos, tres objetivos al día, estrellas y equipo que se desbloquea. Se guarda en `omVega`, solo en el dispositivo.
 - Las clases CSS y el archivo del chat conservan el nombre «sol».
