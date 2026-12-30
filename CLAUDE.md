@@ -18,7 +18,7 @@ Se habla en español, de tú. Respuestas cortas: se leen en el móvil.
 ## Claves (no están aquí)
 - `publicar/clave_actualizaciones.pem`: firma las actualizaciones de la app.
 - `android/clave_firma.pem`: firma el APK.
-- Las tiene la persona propietaria en `OM_Academy_v16.zip`. Pedirlas solo al publicar. Nunca subirlas ni compartirlas. No generar otras: las apps instaladas rechazarían la actualización.
+- Las tiene la persona propietaria en el ZIP del proyecto (`OM_Academy_v24.zip` o el de la v16). Pedirlas solo al publicar. Nunca subirlas ni compartirlas. No generar otras: las apps instaladas rechazarían la actualización.
 
 ## Publicar una versión N
 1. Copiar `fuente/` a una carpeta de trabajo; añadir la clave en `publicar/` y copiar `OM_Academy.apk` a la raíz de esa carpeta (lo usa la prueba).
