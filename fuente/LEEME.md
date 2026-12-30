@@ -1,4 +1,4 @@
-# O&M Academy v23
+# O&M Academy v24
 
 Ejecutar: `cd dist && python3 -m http.server 8000 --bind 127.0.0.1` y abrir http://127.0.0.1:8000/
 

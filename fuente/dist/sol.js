@@ -59,7 +59,7 @@ function rich(el,text){el.replaceChildren();let ul=null;for(let line of text.spl
 line.split(/(\*\*[^*]+\*\*)/).forEach(p=>host.append(/^\*\*[^*]+\*\*$/.test(p)?$s('b','',p.slice(2,-2)):p))}}
 const bubble=(who,text)=>{let b=$s('div','sol-m '+who);rich(b,text);log.append(b);log.scrollTop=log.scrollHeight;return b}
 const mood=(m,ms)=>{Vega.gesto({happy:'feliz',oops:'uy',think:'piensa'}[m]||'normal',m==='think'?60:(ms||900)/1000);fab.dataset.mood=av.dataset.mood=m;if(ms)setTimeout(()=>{if(fab.dataset.mood===m)fab.dataset.mood=av.dataset.mood=''},ms)}
-let ctl=null
+let ctl=null,espera=false
 function refresh(){let c=context();wh.textContent=c.label;chips.replaceChildren(...c.chips.map(t=>{let b=$s('button','',t);b.type='button';b.onclick=()=>ask_(t);return b}))}
 function render(){log.replaceChildren();bubble('sol','Hola, soy Vega. Veo la pantalla en la que estás, así que puedes preguntarme sin copiar nada.');turns.forEach(t=>bubble(t.role==='user'?'yo':'sol',t.shown||t.content))}
 function open_(focus=true){tip.hidden=true;panel.hidden=false;fab.hidden=true;document.documentElement.classList.add('sol-open');fab.setAttribute('aria-expanded','true');render();refresh();Vega.gesto('hola',1.8);log.scrollTop=log.scrollHeight;if(focus&&matchMedia('(min-width:741px)').matches)inp.focus()}
@@ -68,16 +68,43 @@ fab.onclick=()=>open_();cl.onclick=close_;panel.addEventListener('keydown',e=>{i
 neu.onclick=()=>{ctl?.abort();turns=[];keep();render();refresh()}
 inp.oninput=()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,120)+'px'}
 inp.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit()}}
-form.onsubmit=e=>{e.preventDefault();if(ctl){ctl.abort();return}let q=inp.value.trim();if(!q)return;inp.value='';inp.style.height='';ask_(q)}
+form.onsubmit=e=>{e.preventDefault();if(espera)return;if(ctl){ctl.abort();return}let q=inp.value.trim();if(!q)return;inp.value='';inp.style.height='';ask_(q)}
+/* App instalada: no lleva la cuenta de Claude, así que conversa con una clave de la API que pone cada persona. Solo sale hacia api.anthropic.com */
+const APIU='https://api.anthropic.com/v1/',KV='omVegaClave',MV='omVegaModelo',enApp=!!window.NATIVO&&!window.claude?.use
+const lsg=k=>{try{return localStorage.getItem(k)||''}catch{return ''}}
+const cab=k=>({'x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'})
+const fallo=async r=>{let j=null;try{j=await r.json()}catch{}let m=j?.error?.message||'';return{code:r.status===401||r.status===403?'clave':/credit|billing/i.test(m)||r.status===402?'saldo':r.status===429?'ritmo':r.status===404?'modelo':r.status>=500?'lleno':'otro'}}
+async function modelo(k,signal){let r;try{r=await fetch(APIU+'models?limit=100',{headers:cab(k),signal})}catch(e){throw{code:signal?.aborted?'cancelled':'red'}}if(!r.ok)throw await fallo(r);let d=(await r.json()).data||[],m=d.find(x=>/sonnet/.test(x.id))||d[0];if(!m)throw{code:'modelo'};return m.id}
+async function directa(msgs,o,otra){let k=lsg(KV),m=lsg(MV),text='',trunc=false,r
+try{r=await fetch(APIU+'messages',{method:'POST',signal:o.signal,headers:{...cab(k),'content-type':'application/json'},body:JSON.stringify({model:m,max_tokens:3000,stream:true,system:RULES,messages:msgs.slice(1)})})}catch(e){throw{code:o.signal.aborted?'cancelled':'red'}}
+if(!r.ok){let f=await fallo(r);if(f.code==='modelo'&&!otra){try{localStorage.setItem(MV,await modelo(k,o.signal))}catch(e){throw e?.code?e:f}return directa(msgs,o,true)}throw f}
+try{let rd=r.body.getReader(),td=new TextDecoder(),buf='';for(;;){let{done,value}=await rd.read();if(done)break;buf+=td.decode(value,{stream:true});let ls=buf.split('\n');buf=ls.pop();for(let l of ls){if(!l.startsWith('data:'))continue;let d=JSON.parse(l.slice(5));if(d.type==='content_block_delta'&&d.delta?.type==='text_delta'){text+=d.delta.text;o.onText({text})}else if(d.type==='message_delta'){trunc=d.delta?.stop_reason==='max_tokens';if(d.delta?.stop_reason==='refusal')throw{code:'refused'}}else if(d.type==='error')throw{code:'lleno'}}}}
+catch(e){throw{code:o.signal.aborted?'cancelled':e?.code||'red',text}}
+if(!text)throw{code:'otro'};return{text,truncated:trunc}}
+const MAL={clave:'La clave no es válida o se ha anulado. Revísala con el botón «Conexión».',saldo:'La cuenta de esa clave no tiene saldo. Se recarga en platform.claude.com.',ritmo:'Demasiadas preguntas seguidas o límite de gasto alcanzado. Prueba en un rato.',lleno:'El servicio está saturado ahora mismo. Prueba en un momento.',red:'No hay conexión a internet.',modelo:'La cuenta de esa clave no tiene un modelo disponible.',otro:'No he podido contestar esta vez. Prueba de nuevo.'}
+function conexion(){let h=log.querySelector('.sol-con');if(h){h.scrollIntoView({block:'nearest'});return}
+let c=$s('form','sol-m sol sol-con');c.noValidate=true
+if(lsg(KV)){c.append($s('p','','Estoy conectada: puedes conversar conmigo de lo que quieras del curso.'));let q=$s('button','','Quitar la clave de este móvil');q.type='button';q.onclick=()=>{try{localStorage.removeItem(KV);localStorage.removeItem(MV)}catch{}c.remove();pone();bubble('sol','Clave quitada. Sigo contestando con lo que trae el curso.')};c.append(q)}
+else{let p=$s('p','','Para conversar de verdad necesito una clave de la API de Claude. Se crea en platform.claude.com, en «API keys», y es de pago por uso, aparte de la suscripción a Claude. Ponle allí un límite de gasto bajo.'),a=$s('a','sol-go','Crear una clave');a.href='https://platform.claude.com/settings/keys'
+let i=$s('input'),lb=$s('label','','Pega aquí la clave'),b=$s('button','sol-send','Conectar'),st=$s('p','sol-est');i.type='password';i.id='sol-k';lb.htmlFor='sol-k';i.autocomplete='off';i.spellcheck=false;i.placeholder='sk-ant-…';b.type='submit';st.setAttribute('role','status')
+c.append(p,a,lb,i,b,$s('p','sol-peq','Se guarda en este móvil y solo se envía a Anthropic, con tus preguntas y lo que hay en pantalla. No se incluye en el código de progreso.'),st)
+c.onsubmit=async e=>{e.preventDefault();let k=i.value.trim();if(!/^sk-ant-[\w-]{20,}$/.test(k)){st.textContent='Eso no parece una clave: empieza por «sk-ant-».';return}b.disabled=true;st.textContent='Comprobando…';try{let m=await modelo(k);localStorage.setItem(MV,m);localStorage.setItem(KV,k);i.value='';c.remove();pone();bubble('sol','¡Conectada! Pregúntame lo que quieras.');mood('happy',1400)}catch(x){st.textContent=MAL[x?.code]||'No he podido guardarla. Prueba de nuevo.'}b.disabled=false}}
+log.append(c);log.scrollTop=log.scrollHeight}
+const con=$s('button','sol-new','Conexión');con.type='button';con.onclick=conexion
+const pone=()=>{api=lsg(KV)?directa:null}
+if(enApp){pone();neu.before(con)}
 /* sin Claude: la explicación del curso que mejor encaja */
 const norm_=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),STOP=new Set('que es el la los las un una de del en y a por para como cual cuando donde se me te lo su con no si mas esto esta este sirve explicame explicamelo significa funciona dime son hay'.split(' '))
 function local(q){if(!inCourse)return null;let w=norm_(q).split(/[^a-z0-9]+/).filter(x=>x.length>1&&!STOP.has(x));if(!w.length&&window.curEx&&document.querySelector('.play'))w=norm_(plain(curEx.q)).split(/[^a-z0-9]+/).filter(x=>x.length>3)
 let best=null,top=0;LES.forEach(l=>l.ex.forEach(e=>{if(e.t!=='i')return;let t=norm_(plain(e.q)+' '+l.title),b=norm_(plain(e.x)+' '+plain((e.ej||[]).join(' '))),s=0;w.forEach(x=>{let k=new RegExp('\\b'+x);if(k.test(t))s+=4;if(k.test(b))s+=1});if(s>top){top=s;best={l,e}}}))
 let g=typeof terms!=='undefined'?terms.find(t=>w.some(x=>norm_(t[0]).split(/[^a-z0-9]+/).includes(x))):null;return best||g?{best,g}:null}
-function offline(q,why){let r=local(q),t=why+' ';if(!r)t+='No he encontrado eso en el curso. Prueba con otra palabra o mira el glosario.';else{t+='Esto es lo que dice el curso:\n';if(r.g)t+='**'+r.g[0]+'.** '+r.g[1]+'\n';if(r.best)t+='**'+plain(r.best.e.q)+'.** '+plain(r.best.e.x)}
+function offline(q,why){let v=window.Charla?.(q)
+if(v){let b=bubble('sol',(why?why+'\n':'')+v.text);if(v.l){let a=$s('a','sol-go','Ir a «'+v.l.title+'»');a.href='#l-'+v.l.id;a.onclick=()=>close_();b.append(a)}if(v.chips?.length)chips.replaceChildren(...v.chips.map(t=>{let x=$s('button','',t);x.type='button';x.onclick=()=>ask_(t);return x}));mood('happy',900);log.scrollTop=Math.min(log.scrollHeight,b.offsetTop-log.offsetTop-8);return}
+if(window.Charla){let b=bubble('sol',(why?why+'\n':'')+'Esa no la tengo entre las explicaciones que llevo guardadas. Prueba a preguntarla con otras palabras'+(enApp&&!lsg(KV)?', o conéctame a Claude y te contesto a lo que sea.':'.'));if(enApp&&!lsg(KV)){let c=$s('button','','Conectar a Vega');c.type='button';c.onclick=conexion;b.append(c)}log.scrollTop=log.scrollHeight;return}
+let r=local(q),t=why+' ';if(!r)t+='No he encontrado eso en el curso. Prueba con otra palabra o mira el glosario.';else{t+='Esto es lo que dice el curso:\n';if(r.g)t+='**'+r.g[0]+'.** '+r.g[1]+'\n';if(r.best)t+='**'+plain(r.best.e.q)+'.** '+plain(r.best.e.x)}
 let b=bubble('sol',t);if(r?.best){let a=$s('a','sol-go','Ir a «'+r.best.l.title+'»');a.href='#l-'+r.best.l.id;a.onclick=()=>close_();b.append(a)}log.scrollTop=log.scrollHeight}
-async function ask_(q){if(ctl)return;bubble('yo',q);let c=context();if(api===undefined)await Promise.race([ready,new Promise(r=>setTimeout(r,12000))])
-if(!api||blocked){offline(q,blocked||'Aquí no puedo conversar: eso funciona al abrir la academia en Claude con tu cuenta.');return}
+async function ask_(q){if(ctl||espera)return;bubble('yo',q);let c=context();if(api===undefined){espera=true;let w=bubble('sol','Conectando…');w.classList.add('wait');await Promise.race([ready,new Promise(r=>setTimeout(r,65000))]);w.remove();espera=false}
+if(!api||blocked){offline(q,blocked);return}
 let content=`<pantalla>\n${c.text.slice(0,7000)}\n</pantalla>\nPregunta: ${q}`,b=bubble('sol','Pensando…');b.classList.add('wait');mood('think');ctl=new AbortController();send.textContent='Parar';let my=ctl
 let hist=turns.slice(-10).map(t=>({role:t.role,content:t.shown||t.content}));while(hist.length&&hist[0].role!=='user')hist.shift()
 try{let r=await api([{role:'user',content:RULES},...hist,{role:'user',content}],{cache:false,modelTier:'default',signal:ctl.signal,onText:({text})=>{b.classList.remove('wait');Vega.gesto('habla',.1);Vega.habla(true);let end=log.scrollHeight-log.scrollTop-log.clientHeight<60;rich(b,text);if(end)log.scrollTop=log.scrollHeight}})
@@ -85,7 +112,7 @@ b.classList.remove('wait');rich(b,r.text+(r.truncated?'\n(Me he quedado sin siti
 catch(e){b.classList.remove('wait');mood('');let part=e?.text||''
 if(e?.code==='cancelled'){if(part){rich(b,part+'\n(Parado.)');turns.push({role:'user',content:q},{role:'assistant',content:part});keep()}else b.remove()}
 else if(part){rich(b,part+'\n(Se ha cortado. Vuelve a preguntarme si quieres que siga.)')}else if(e?.code==='refused')rich(b,'Con eso no puedo ayudarte. Prueba a preguntármelo de otra manera.')
-else{b.remove();if(e?.code==='not_granted')blocked='Para conversar necesito tu permiso para usar Claude. Puedes darlo al recargar la página.';if(['sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e?.code))blocked='En esta cuenta no puedo conversar.';if(e?.code==='session_expired'){bubble('sol','Tu sesión ha caducado: vuelve a entrar en Claude y seguimos.');return}offline(q,e?.code==='rate_limited'?'Ahora mismo hay demasiadas preguntas o has llegado a tu límite de uso de Claude. Prueba en un rato.':blocked||'No he podido contestar esta vez. Prueba de nuevo.')}}
+else{b.remove();if(e?.code==='not_granted')blocked='Para conversar necesito tu permiso para usar Claude. Puedes darlo al recargar la página.';if(['sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e?.code))blocked='En esta cuenta no puedo conversar.';if(e?.code==='session_expired'){bubble('sol','Tu sesión ha caducado: vuelve a entrar en Claude y seguimos.');return}if(MAL[e?.code]){offline(q,MAL[e.code]);return}offline(q,e?.code==='rate_limited'?'Ahora mismo hay demasiadas preguntas o has llegado a tu límite de uso de Claude. Prueba en un rato.':blocked||'No he podido contestar esta vez. Prueba de nuevo.')}}
 finally{Vega.habla(false);if(ctl===my){ctl=null;send.textContent='Enviar'}log.scrollTop=log.scrollHeight}}
 /* reacciones: anima al acertar y se ofrece al fallar */
 let offer='¿Por qué está mal?',tt

@@ -21,3 +21,5 @@
 @media(prefers-reduced-motion:reduce){.sol-rays,.sol-eyes,[data-mood=happy] svg{animation:none}}
 .sol-form textarea::placeholder{color:#b3c1de;opacity:1}
 @media(min-width:1000px){.sol-open body{padding-right:430px}}
+
+.sol-con label{display:block;margin:10px 0 4px;font-weight:650}.sol-con input{width:100%;min-height:46px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #5a78b8;border-radius:12px;background:#07122b;color:#f2f5fd;margin:0 0 10px}.sol-panel .sol-con button,.sol-panel .sol-m button{padding:8px 16px;background:#ff8a1f;color:#07122b}.sol-con .sol-peq{font-size:13.5px;color:#b3c1de;margin-top:10px}.sol-con{max-width:100%}.sol-panel .sol-m button:disabled{opacity:.6}
