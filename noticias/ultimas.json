@@ -1,5 +1,81 @@
 [
  {
+  "fecha": "2026-12-31",
+  "items": [
+   {
+    "cat": "España y mercado",
+    "t": "Red Eléctrica ve riesgo de falta de suministro en 2028 y 2030, sobre todo en tardes de invierno",
+    "r": "Su informe calcula 3,5 horas al año de posible déficit en 2028 y 7,4 en 2030, cuando el límite fijado para España es de 1,5. En 2030, el 89 % de esas horas cae entre noviembre y enero, y otro tanto entre las 18:00 y las 24:00. Cumplir los objetivos de baterías reduciría mucho el riesgo, pero no bastaría. Es un cálculo de probabilidad, no un anuncio de apagones.",
+    "por": "Según el artículo, añadir más solar apenas ayuda, porque a esas horas no produce. Lo que añado: una batería valdrá más si está disponible en las tardes de invierno, así que conviene dejar el preventivo largo para primavera u otoño.",
+    "f": "El Periódico de la Energía",
+    "url": "https://elperiodicodelaenergia.com/el-sistema-electrico-espanol-esta-en-riesgo-de-suministro-incluso-con-almaraz-operativa-necesita-el-mercado-de-capacidad-y-mucho-almacenamiento/",
+    "d": "2026-12-30",
+    "les": "bs5"
+   },
+   {
+    "cat": "O&M y averías",
+    "t": "Diez subestaciones concentran el 37 % de la energía renovable recortada en España",
+    "r": "Lo calcula TESELA con datos de Red Eléctrica: 6,4 TWh no integrados entre diciembre de 2025 y noviembre de 2026, el 4,1 % de la renovable programada en la península. El 76 % es solar y el 81 % se pierde entre las 10 y las 18 horas. San Serván, Carmona y Mérida encabezan la lista. TESELA estima que 2,5 GW de baterías de cuatro horas recuperarían la mitad.",
+    "por": "No compares esta cifra con los 40 TWh que dio la patronal APPA: el total cambia mucho según lo que cuente cada uno. Lo que añado: mira a qué subestación evacua tu planta y, si está en la lista, comprueba la consigna antes de abrir un parte por baja producción.",
+    "f": "El Periódico de la Energía",
+    "url": "https://elperiodicodelaenergia.com/espana-desperdicia-la-energia-renovable-de-dos-millones-de-hogares-los-vertidos-se-disparan-un-72-por-falta-de-red/",
+    "d": "2026-12-30",
+    "les": "re3"
+   },
+   {
+    "cat": "Baterías",
+    "t": "Zelestra y Axpo firman tres contratos en España con 291 MW solares y cerca de 1 GWh de baterías",
+    "r": "Uno de ellos añade 1.200 MWh de baterías a una planta solar de más de 300 MW que ya funciona; Axpo se queda con unos 500 MWh de esa batería. Los otros dos son proyectos de Zelestra que suman 152 MW solares y unos 500 MWh. La entrada en operación se prevé para el primer trimestre de 2029. No se han publicado los nombres de las plantas ni los precios.",
+    "por": "Lo que añado: poner baterías en una planta en marcha cambia su O&M. Toca revisar protecciones, medida, PPC, comunicaciones y plan de emergencia, y dejar claro por contrato quién responde de cada parte.",
+    "f": "Moncloa.com, con información de pv magazine",
+    "url": "https://www.moncloa.com/2026/12/30/zelestra-axpo-almacenamiento-solar-espana-3496852",
+    "d": "2026-12-30",
+    "les": "bs1"
+   },
+   {
+    "cat": "O&M y averías",
+    "t": "Para leer con calma: un conector dañado dejó un inversor parado dos años",
+    "r": "Es un caso de Brasil, publicado el 19 de diciembre. El equipo, monofásico de 7 kW, dejó de producir entre 20 y 23 MWh por un conector de alterna cuya reparación se presupuestó en unos 1.420 reales. De unos 110 equipos que recibió entre junio y noviembre Ozora, la empresa de reparaciones que cuenta el caso, solo tres tenían fallos de conexión. Eran más habituales los relés, las sobretensiones y los problemas de red.",
+    "por": "Son datos de un solo taller con interés comercial: no sirven como tasa de fallos. Lo que añado: antes de pedir un inversor nuevo, revisa conectores, par de apriete y marcas de calor, siempre sin tensión y con el equipo bloqueado, y guarda fotos para la garantía.",
+    "f": "Canal Solar, vía Now.Solar",
+    "url": "https://now.solar/2026/12/19/lack-of-technical-diagnosis-can-lead-to-unnecessary-inverter-replacement-canal-solar/",
+    "d": "2026-12-19",
+    "les": "dg2"
+   },
+   {
+    "cat": "Tecnología",
+    "t": "Para leer con calma: ver grietas en los módulos de día y usando el propio inversor",
+    "r": "Un estudio del instituto alemán ISFH, contado en septiembre, comparó cinco formas de captar la luz infrarroja muy débil que emiten las células a pleno sol. Las que mejor mostraron grietas y aumentos de resistencia fueron el barrido I-V del inversor y su parada. Los autores proponen parar el inversor para una revisión rápida y sombrear módulos sueltos para ver el detalle. El resumen no da el tamaño de la muestra.",
+    "por": "Es investigación, y la noticia no dice qué inversores comerciales lo permiten. Lo que añado: si tu equipo hace barrido I-V, guarda una curva de referencia de cada string con la planta sana para poder comparar después.",
+    "f": "Green Building Africa, vía Now.Solar",
+    "url": "https://now.solar/2026/09/26/isfh-study-assesses-inverter-based-methods-for-pv-fault-diagnosis-greenbuildingafrica-co-za/",
+    "d": "2026-09-26",
+    "les": "av2"
+   },
+   {
+    "cat": "Sungrow y fabricantes",
+    "t": "Para leer con calma: 20 días para poner en marcha 1.243 MWh de PowerTitan 2.0",
+    "r": "Es un comunicado de Sungrow del 4 de noviembre sobre la primera fase de Hams Hall, en Reino Unido, de 350 MW. Según el fabricante, pasaron 20 días entre la conexión a red y la operación comercial. Primero buscó fallos y probó las enfriadoras; después hizo las pruebas en caliente, con ingenieros de control en planta. No hay verificación independiente del plazo.",
+    "por": "El plazo no incluye la obra previa, así que no lo tomes como referencia para una instalación completa. Lo que añado: el orden sí es útil, porque una fuga o una enfriadora que falla se arregla mejor antes de cargar y descargar a potencia.",
+    "f": "PR Newswire (comunicado de Sungrow)",
+    "url": "https://www.prnewswire.com/news-releases/sungrow-completes-grid-connection-and-commissioning-of-1-243-mwh-hams-hall-bess-in-just-20-days-302929166.html",
+    "d": "2026-11-04",
+    "les": "bs3"
+   }
+  ],
+  "num": {
+   "v": "10,6 GW",
+   "t": "fue el mayor recorte simultáneo de renovables en la península en el último año, el 11 de septiembre, según TESELA con datos de Red Eléctrica. En 80 días se superaron los 5 GW.",
+   "f": "El Periódico de la Energía",
+   "url": "https://elperiodicodelaenergia.com/espana-desperdicia-la-energia-renovable-de-dos-millones-de-hogares-los-vertidos-se-disparan-un-72-por-falta-de-red/"
+  },
+  "pal": {
+   "p": "resistencia de contacto",
+   "x": "Es la resistencia que aparece justo donde se unen dos piezas conductoras, como un conector o un borne. Sube si hay suciedad, corrosión, un apriete incorrecto o piezas de marcas mezcladas. Al pasar la corriente, ese punto se calienta y puede acabar fundido o provocar un arco.",
+   "les": "ca_3"
+  }
+ },
+ {
   "fecha": "2026-12-30",
   "items": [
    {
