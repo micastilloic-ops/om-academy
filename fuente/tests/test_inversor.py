@@ -22,7 +22,7 @@ async def main():
                 ok('números tocables',1);ok('en los números, solo piezas vistas',await ev("SGM.every(([n])=>SG_.parts.find(p=>p.num===n).vis>0)"))
                 ok('enlaces a alarmas válidos',await ev("[...document.querySelectorAll('.sg a[href^=\\'#a-\\']')].every(a=>{let i=a.hash.slice(3);return/^\\d+$/.test(i)?alFind(+i):AL.find(x=>x.k&&slug(x.k)===i)})"))
                 ok('lecciones válidas',await ev("SG_.parts.every(p=>findL(p.l)||p.l==='')"),await ev("SG_.parts.filter(p=>!findL(p.l)).map(p=>p.id+':'+p.l)"))
-                await g.screenshot(path=f'/tmp/sg_{w}.png',full_page=False);await ev("location.hash='equipos'");await g.wait_for_timeout(150);ok('acceso desde Equipos',await g.locator('a[href="#inv-dentro"]').count()==1);ok('sin errores',not er,er[:2]);await g.close()
+                await g.screenshot(path=f'/tmp/sg_{w}.png',full_page=False);await ev("location.hash='e-inversor'");await g.wait_for_timeout(150);ok('acceso desde la ficha',await g.locator('a[href="#inv-dentro"]').count()==1);ok('sin errores',not er,er[:2]);await g.close()
             await b.close()
     finally: s.kill()
     print(sum(R),'/',len(R));sys.exit(0 if all(R) else 1)

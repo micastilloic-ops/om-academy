@@ -11,8 +11,9 @@ Ejecutar: `cd dist && python3 -m http.server 8000 --bind 127.0.0.1` y abrir http
 - Sin probar en un teléfono real. El laboratorio de importar archivos no abre el selector de archivos dentro de la app.
 
 ## Organización (`orden.js`, `orden.css`)
-- Cinco pestañas, iguales en móvil y ordenador: Aprende (curso), Practica (`#practicar`: turnos, misiones, laboratorio, casos, equipos y 3D), Averías (guías y alarmas), Noticias y Progreso.
+- Cinco pestañas, iguales en móvil y ordenador: Aprende (equipos y curso), Practica (`#practicar`: turnos, misiones, laboratorio, casos y planta en 3D), Averías (guías y alarmas), Noticias y Progreso.
 - La tabla `SITIOS` de `main.js` dice a qué pestaña pertenece cada ruta y adónde vuelve. Una pantalla nueva se añade ahí y en `practiceHome`, sin escribir su propio enlace de volver.
+- `fichas.js`: una ficha por equipo (`#e-inversor`, `#e-rele`…) con sus piezas, qué hace cada una, su modelo 3D y su simulador. Las piezas salen de `E3`; las de seguidor, relé, multímetro y cámara están escritas ahí, sin revisión de un ingeniero.
 - `LLEVO` (en `orden.js`) cuenta lo hecho de cada apartado, para Practica y Progreso.
 - `python3 tests/test_orden.py` comprueba pestañas, enlaces de volver y que se llega a todo desde el menú.
 

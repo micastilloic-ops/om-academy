@@ -88,10 +88,7 @@ $q('#fly3').onclick=()=>{let P=[[-41,-36],[-41,36],[0,36],[0,-36],[41,-36],[41,3
 m.step=dt=>{if(S.md===2)flow(dt);if(m.auto&&!m.fly)m.auto(dt)}
 window.s3=S;window.p3={mid,pos,inP,TX,build,faults,drone,inspect};build();act==='dron'?drone(false):tour()}
 /* entradas: portada de equipos, sala de control y rutas */
-const grid3=()=>`<div class="g3">${E3.map(e=>`<a href="#v3-${e.id}"><b>${e.name}</b><small>${d3n('parts',e.id)}/${e.parts.length} piezas vistas, ${d3n('heat',e.id)}/${e.faults.length} averías</small></a>`).join('')}</div>`
-{const eh=equipHome;equipHome=()=>{eh();$q('.lead').insertAdjacentHTML('afterend',`<h2>Por dentro, en 3D</h2><a class="gcard lisa" href="#inv-dentro"><span><b>El inversor por dentro</b><small>Un SG350HX abierto: qué es cada pieza y qué falla</small></span></a><p>Ábrelos, córtalos, toca cada pieza y encuentra el punto caliente.</p>${grid3()}<h2>Simuladores de funcionamiento</h2>`)}
-const eq=equip;equip=id=>{eq(id);let e=E3.find(x=>x.eq===id);if(e)$q('.desk').insertAdjacentHTML('afterbegin',link('Ver por dentro en 3D','v3-'+e.id,'cta'))}
+{const eq=equip;equip=id=>{eq(id);let e=E3.find(x=>x.eq===id);if(e)$q('.desk').insertAdjacentHTML('afterbegin',link('Ver por dentro en 3D','v3-'+e.id,'cta'))}
 const before=navigate;navigate=()=>{let h=location.hash.slice(1);if(h==='planta3d')plant3();else if(h==='dron3d')plant3('dron');else if(h==='planta')plantHome();else if(h==='equipos')equipHome();else if(h.startsWith('eq-'))equip(h.slice(3));else if(h==='inv-dentro')sgGuia();else if(h.startsWith('v3-'))viewer3(h.slice(3));else before()}
-const uh=unitHTML;unitHTML=(u,n)=>{let ids=E3.filter(e=>u.eq.includes(e.eq)).map(e=>e.id);if(u.n==='La célula y el módulo'&&!ids.includes('modulo'))ids.push('modulo');return uh(u,n).replace('</details></section>',ids.map(i=>`<a class="reto" href="#v3-${i}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7"/></svg><span><small>Por dentro, en 3D</small>${e3(i).name}</span></a>`).join('')+'</details></section>')}
 }
 navigate()

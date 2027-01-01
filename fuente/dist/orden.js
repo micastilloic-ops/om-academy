@@ -18,7 +18,7 @@ function practiceHome(){setRoute('practicar')
 let sec=(t,d,f)=>`<section><h2>${t}</h2><p>${d}</p><div class="olis">${f.map(ofila).join('')}</div></section>`
 view(1,`<div class="read duo orden"><h1>Practica</h1>
 ${sec('Resuelve averías','Casos simulados, de más cortos a más largos.',[['caso','casos','Casos de campo','Una situación, un dato y una decisión','casos'],['turno','planta','Turno en la planta','Tres incidencias seguidas en la sala de control','turno'],['mision','misiones','Misiones','Un problema, de principio a fin','misiones'],['lab','laboratorio','Laboratorio','Lee registros de un inversor y defiende tu diagnóstico','lab']])}
-<section><h2>Conoce los equipos</h2><p>Tócalos sin riesgo.</p>${promo3}<div class="olis">${ofila(['equipo','equipos','Equipos','Ocho simuladores y cinco equipos abiertos en 3D','equipos'])}</div></section>
+<section><h2>Inspecciona la planta</h2><p>Recórrela y busca averías con el dron.</p>${promo3}</section>
 ${sec('Ponte a prueba','Para saber cómo vas.',[['reto','reto','Reto de 60 segundos',VG.best?'Tu récord: '+VG.best+' puntos':'Preguntas rápidas con Vega'],['examen','final','Examen final',state.result?'Última evaluación: '+state.result:'Diez situaciones']])}
 ${sec('Para ampliar','Material de apoyo.',[['libro','biblioteca','Biblioteca','Lecciones y ejercicios del primer curso','biblioteca'],['campo','campo','Práctica en campo','Qué hacer con una persona autorizada delante']])}</div>`)}
 /* progreso: un resumen que se abre por partes */
@@ -38,4 +38,4 @@ ${parte('biblioteca','Biblioteca',levels().map(l=>`<p>${l[0]}<span>${pct(l[2])} 
 ${fallos.length?`<h2>Para repasar</h2>${fallos.join('')}`:''}
 <article><h3>Examen final</h3><p>Última evaluación: ${state.result||'pendiente'}</p>${link('Hacer el examen','final','cta')}</article></div>`);nbsp(app)}
 const esc_=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')
-{const before=navigate;navigate=()=>{location.hash==='#practicar'?practiceHome():before()}}
+{const before=navigate;navigate=()=>{let h=location.hash.slice(1);h==='practicar'?practiceHome():/^e-/.test(h)?fichaPag(h.slice(2)):before()}}

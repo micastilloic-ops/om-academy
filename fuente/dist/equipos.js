@@ -1,5 +1,5 @@
 'use strict';
-/* v10 · Taller de equipos: ocho simuladores con objetivos. Modelos didácticos; las cifras ficticias se indican en cada equipo. */
+/* v10 · Equipos: ocho simuladores con objetivos. Modelos didácticos; las cifras ficticias se indican en cada equipo. */
 const E=load('omE10',{done:{}}),saveE=()=>store('omE10',E)
 const f0=v=>Math.round(v).toLocaleString('es-ES',{useGrouping:'always'}),f1=v=>(Math.round(v*10)/10).toLocaleString('es-ES',{useGrouping:'always'})
 const tx=(x,y,t,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`
@@ -172,9 +172,6 @@ const EQ=[
  note:'Geometría simplificada en un plano, filas con ocupación de 0,4 y tope de ±55°. El umbral de viento y la posición de defensa los fija cada fabricante.'}]
 const EQI={multimetro:'M7 3h10v18H7zM9 6h6v4H9zM12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4',termografia:'M4 5h12v9H4zM16 8l5-2v7l-5-2M8 14v6h4v-6',inversor:'M4 4h16v16H4zM4 20L20 4M7 8h4M14 16q1.500-3 3 0',celda:'M12 2v5M12 17v5M12 17L6 8M9 7h6',rele:'M4 3v17h17M6 6q2 10 14 11',trafo:'M14 12a5.500 5.500 0 1 1-11 0 5.500 5.500 0 1 1 11 0M21 12a5.500 5.500 0 1 1-11 0 5.500 5.500 0 1 1 11 0',bateria:'M3 7h16v10H3zM21 10v4M7 10v4M11 10v4M15 10v4',seguidor:'M4 14L20 6M12 10v10M8 20h8'}
 const eqDone=id=>(E.done[id]||[]).length,eqOf=id=>EQ.find(e=>e.id===id)
-function eqCard(e){let n=eqDone(e.id),t=e.goals.length;return `<a class="eqcard" href="#eq-${e.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${EQI[e.id]}"/></svg><b>${e.name}</b><small>${e.use}</small><span class="bar" aria-label="${n} de ${t} objetivos"><i style="width:${100*n/t}%"></i></span></a>`}
-function equipHome(){setRoute('equipos');let n=EQ.reduce((a,e)=>a+eqDone(e.id),0),t=EQ.reduce((a,e)=>a+e.goals.length,0)
-view(4,`<div class="wide"><h1>Equipos</h1><p class="lead">Toca, equivócate y mira qué pasa. Aquí un error no cuesta nada. Llevas ${n} de ${t} objetivos.</p><div class="eqgrid">${EQ.map(eqCard).join('')}</div><h2>Modelos para entender conceptos</h2><div class="chips">${[['Circuito de continua','sim0'],['Trifásica','sim1'],['Curva solar','sim2'],['PWM','sim3'],['Strings y sombra','strings'],['Dentro del SG350HX','sg350'],['Del inversor a la red','mt'],['Fallos en el unifilar','faltas'],['Símbolos eléctricos','esquemas']].map(([a,h])=>link(a,h)).join('')}</div></div>`)}
 let eqTimer=0
 function equip(id){let e=eqOf(id);if(!e)return equipHome();setRoute('eq-'+id);clearInterval(eqTimer)
 let s=e.init(),got=new Set(E.done[id]||[]),i=EQ.indexOf(e)
