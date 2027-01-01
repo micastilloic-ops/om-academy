@@ -11,7 +11,7 @@ async def run(w,h):
         b=await p.chromium.launch(args=G);cx=await b.new_context(viewport={'width':w,'height':h});pg=await cx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));ev=pg.evaluate
         async def go(r,t=350): await ev(f"location.hash='{r}'");await pg.wait_for_timeout(t)
         print('---',w);await pg.goto(U+'index.html');await pg.wait_for_timeout(900)
-        ok('3D en marcha',await ev('Vega.ok'),await ev('Vega_err'));ok('tarjeta en portada con dibujo',await pg.eval_on_selector('.vcard canvas',PIX)>.1)
+        ok('3D en marcha',await ev('Vega.ok'),await ev('Vega_err'));await pg.locator('.vcard').scroll_into_view_if_needed();await pg.wait_for_timeout(500);ok('tarjeta en portada con dibujo',await pg.eval_on_selector('.vcard canvas',PIX)>.1)
         ok('tutora pintada en el botón',await pg.eval_on_selector('.sol-fab canvas',PIX)>.2)
         ok('no queda «Sol» visible','Soy Sol' not in await ev("document.body.innerText"))
         sets=await ev("(()=>{let r=[],d=today();for(let i=0;i<60;i++){VG.dia=new Date(Date.parse(d)+i*864e5).toISOString().slice(0,10);let t=window.vdia,n=Math.floor(Date.parse(VG.dia+'T12:00:00Z')/864e5);r.push([VOBJ[n%2],VOBJ[2+n%4],VOBJ[2+(n+1+n%2)%4]].map(o=>o&&o[0]))}VG.dia='';vhoy();return r})()")

@@ -44,13 +44,13 @@ async def run(w,h):
         await ev("A.done['0.0']={};A.weak=[LES[0].ex[1].key];saveA()");await go('');await go('practica');ok('repaso del día abre',await pg.locator('.play').count());await go('')
         await pg.reload();ok('objetivos persisten',await ev("eqDone('celda')")==4)
         # navegación
-        for i,t in enumerate(['','planta','equipos','laboratorio','noticias','progreso']):
+        for i,t in enumerate(['','practicar','guias','noticias','progreso']):
             if not await pg.locator(f'header nav button >> nth={i}').is_visible(): continue
             await pg.click(f'header nav button >> nth={i}');await pg.wait_for_timeout(60)
             ok(f'nav {i}',await ev('location.hash.slice(1)')==t and await ev("[...document.querySelectorAll('header nav button')].findIndex(b=>b.classList.contains('on'))")==i,await ev('location.hash'))
         # contraste y objetivos táctiles en todas las pantallas
         ids=await ev('LES.map(l=>"l-"+l.id).concat(INC.map(c=>"inc-"+c.id),["temario"],UNITS.map(u=>"apuntes-"+u.i),EQ.map(e=>"eq-"+e.id),MISSIONS.map(m=>"m-"+m.id))');bad={};small={}
-        for r in ['','planta','planta3d','dron3d','v3-inversor','v3-bateria','equipos','misiones','biblioteca','laboratorio','progreso','casos','caso3','final','seguridad','esquemas','strings','faltas','sg350','registros','glosario','campo','metodo','mapa','inicio','mt','disparo','protecciones','humedad','salida','modulo3','leccion4','sim0','sim1','sim4','paso0','paso6','paso12','paso18']+ids:
+        for r in ['','practicar','guias','alarmas','vega','buscar','formulas','planta','planta3d','dron3d','v3-inversor','v3-bateria','equipos','misiones','biblioteca','laboratorio','progreso','casos','caso3','final','seguridad','esquemas','strings','faltas','sg350','registros','glosario','campo','metodo','mapa','inicio','mt','disparo','protecciones','humedad','salida','modulo3','leccion4','sim0','sim1','sim4','paso0','paso6','paso12','paso18']+ids:
             await go(r);c=await ev(CON)
             if c: bad[r]=c
             k=await ev("[...document.querySelectorAll('main button,main a.jump,main a.go')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43).map(e=>e.textContent.slice(0,20))")

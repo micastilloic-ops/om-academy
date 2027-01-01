@@ -155,10 +155,10 @@ view(0,`<div class="read v7 m8"><div class="plant"><div class="tag">Las Encinas 
 ${due.length?`<article class="due"><h3>Toca repasar · ${due.length}</h3><p>Un caso nuevo de cada tema. Recordarlo ahora es lo que lo fija.</p>${link('Empezar el repaso','repaso','cta')}</article>`:''}
 ${next?`<article><div class="tag">Siguiente paso</div><h2>${next.title}</h2><p>${next.story}</p>${link(M.m[next.id]?.step?'Continuar':'Empezar misión','m-'+next.id,'cta')}</article>`:`<article><h2>Todas las misiones están dominadas</h2><p>Sigue con los repasos, el laboratorio y la práctica supervisada.</p></article>`}
 <h2>Ruta</h2><ol class="path">${MISSIONS.map((m,i)=>`<li class="${M.m[m.id]?.level?'done':m===next?'now':''}" data-zone="${m.zone}"><span class="node">${M.m[m.id]?.level?'✓':i+1}</span><a href="#m-${m.id}"><b>${m.title}</b><small>${ZONES[m.zone]} · ${status(m.id)}</small></a></li>`).join('')}</ol>
-<div class="chips">${link('Biblioteca y simuladores','biblioteca')}${link('Laboratorio','laboratorio')}${link('Práctica en campo','campo')}${link('Cómo funciona','metodo')}</div>
+<div class="chips">${link('Cómo funciona','metodo')}</div>
 <p class="note">No habilita para trabajar en instalaciones: exige formación acreditada o experiencia, práctica supervisada y autorización de la empresa.</p></div>`)
 $a('[data-z]').forEach(b=>b.onclick=()=>$q(`.path li[data-zone="${b.dataset.z}"]`)?.scrollIntoView({block:'center'}))}
-function method(){setRoute('metodo');page(`${link('Volver','misiones')}<h1>Cómo funciona</h1><ol class="steps">${['<b>Predices</b><small>Sin nota. Sirve para que notes qué creías.</small>','<b>Manipulas</b><small>Cumples un objetivo tocando el modelo.</small>','<b>Aplicas</b><small>Tres casos con datos nuevos cada vez.</small>','<b>Investigas</b><small>En algunas misiones, cada prueba cuesta tiempo.</small>','<b>Explicas</b><small>Lo escribes y lo contrastas. Un tutor puede revisarlo.</small>','<b>Repasas</b><small>A los 2, 7 y 30 días.</small>'].map(x=>'<li>'+x+'</li>').join('')}</ol><article><h3>Qué significa cada estado</h3><p><b>Dominada:</b> todos los casos a la primera y sin pista. <b>Consolidada:</b> además superaste un repaso días después.</p></article>`)}
+function method(){setRoute('metodo');page(`<h1>Cómo funciona</h1><ol class="steps">${['<b>Predices</b><small>Sin nota. Sirve para que notes qué creías.</small>','<b>Manipulas</b><small>Cumples un objetivo tocando el modelo.</small>','<b>Aplicas</b><small>Tres casos con datos nuevos cada vez.</small>','<b>Investigas</b><small>En algunas misiones, cada prueba cuesta tiempo.</small>','<b>Explicas</b><small>Lo escribes y lo contrastas. Un tutor puede revisarlo.</small>','<b>Repasas</b><small>A los 2, 7 y 30 días.</small>'].map(x=>'<li>'+x+'</li>').join('')}</ol><article><h3>Qué significa cada estado</h3><p><b>Dominada:</b> todos los casos a la primera y sin pista. <b>Consolidada:</b> además superaste un repaso días después.</p></article>`)}
 
 /* ---------- retos ---------- */
 function challenge_(host,c,done){let first=true,hinted=false
@@ -175,7 +175,7 @@ const stepsOf=m=>['Predice','Manipula','Entiende','Aplica',...(m.dx?['Investiga'
 function mission(id){let m=MISSIONS.find(x=>x.id===id);if(!m)return academy();setRoute('m-'+id)
 let s=st(id),names=stepsOf(m);if(s.step>=names.length)return result(m)
 let name=names[s.step],go=()=>{s.step++;saveM();mission(id)}
-view(0,`<div class="read v7 m8">${link('Misiones','misiones')}<div class="dots" aria-label="Paso ${s.step+1} de ${names.length}">${names.map((n,i)=>`<i class="${i<s.step?'d':i===s.step?'n':''}"></i>`).join('')}</div><div class="tag">${m.title} · ${name}</div><section id="body"></section></div>`)
+view(0,`<div class="read v7 m8"><div class="dots" aria-label="Paso ${s.step+1} de ${names.length}">${names.map((n,i)=>`<i class="${i<s.step?'d':i===s.step?'n':''}"></i>`).join('')}</div><div class="tag">${m.title} · ${name}</div><section id="body"></section></div>`)
 let body=$q('#body'),cont=(label='Continuar')=>{body.insertAdjacentHTML('beforeend',`<button class="cta next">${label}</button>`);body.querySelector('.next').onclick=go}
 if(name==='Predice'){body.innerHTML=`<p class="story">${m.story}</p><article id="pr"></article>`
 let p=m.predict,host=$q('#pr');host.innerHTML='<h2>'+p.q+'</h2>'+shuffle(p.opts.map((o,i)=>i)).map(i=>`<button class="opt" data-i="${i}">${p.opts[i][0]}</button>`).join('')+'<p class="fb" role="status"></p>'
@@ -206,7 +206,7 @@ $a('[data-k]').forEach(c=>c.onchange=()=>{s.checks[+c.dataset.k]=c.checked;saveM
 $q('#end').onclick=()=>{s.done=true;if(!s.misses&&!s.level){s.level=1;s.due=now()+GAPS[0]*DAY}go()}}}
 window.scrollTo(0,0)}
 function result(m){let s=st(m.id),i=MISSIONS.indexOf(m),nx=MISSIONS[i+1]
-view(0,`<div class="read v7 m8">${link('Misiones','misiones')}<h1>${s.level?'Misión dominada':'Misión practicada'}</h1><p>${s.level?'Todo a la primera. Volveré a preguntártelo con otros datos a partir de '+new Date(s.due).toLocaleDateString('es-ES')+'.':'Has terminado, con '+s.misses+(s.misses===1?' caso fallado':' casos fallados')+' o con pista. Para dominarla, repite los casos: los datos cambian.'}</p>
+view(0,`<div class="read v7 m8"><h1>${s.level?'Misión dominada':'Misión practicada'}</h1><p>${s.level?'Todo a la primera. Volveré a preguntártelo con otros datos a partir de '+new Date(s.due).toLocaleDateString('es-ES')+'.':'Has terminado, con '+s.misses+(s.misses===1?' caso fallado':' casos fallados')+' o con pista. Para dominarla, repite los casos: los datos cambian.'}</p>
 <article><h3>Tu explicación</h3><p id="mine"></p><button id="copy">Copiar para mi tutor</button></article><p><b>Para llevarlo a campo:</b> ${m.field}.</p><div class="chips">${s.level?'':'<button class="cta" id="again">Repetir casos</button>'}${nx?link('Siguiente misión','m-'+nx.id,s.level?'cta':''):link('Ver las misiones','misiones')}<button id="redo">Rehacer desde el principio</button></div></div>`)
 $q('#mine').textContent=s.note
 $q('#copy').onclick=async e=>{let t='O&M Academy · '+m.title+'\n'+s.note+'\nPuntos que marco como cubiertos: '+m.teach[1].filter((_,i)=>s.checks[i]).join('; ');try{await navigator.clipboard.writeText(t);e.target.textContent='Copiado'}catch{let r=document.createRange();r.selectNodeContents($q('#mine'));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent='Texto seleccionado'}}
@@ -215,21 +215,19 @@ $q('#redo').onclick=()=>{s.step=0;saveM();mission(m.id)}}
 
 /* ---------- repaso y campo ---------- */
 function reviewDue(){setRoute('repaso');let list=dueList(),k=0,good=0
-page(`${link('Misiones','misiones')}<h1>Repaso</h1><p class="note" id="pos"></p><article id="ch"></article>`)
+page(`<h1>Repaso</h1><p class="note" id="pos"></p><article id="ch"></article>`)
 let one=()=>{if(k===list.length){$q('#pos').textContent='';$q('#ch').innerHTML=list.length?`<h2>${good} de ${list.length} recordados</h2><p>Lo fallado vuelve en 2 días.</p>`+link('Volver a misiones','misiones','cta'):'<h2>Hoy no toca repasar nada</h2>'+link('Volver a misiones','misiones','cta');return}
 let m=list[k],s=st(m.id);$q('#pos').textContent=(k+1)+' de '+list.length+' · '+m.title
 challenge_($q('#ch'),pick(m.gen)(),clean=>{if(clean){good++;s.level++;s.due=now()+GAPS[Math.min(s.level-1,GAPS.length-1)]*DAY}else{s.level=1;s.due=now()+GAPS[0]*DAY}saveM();k++;one()})};one()}
-function fieldPage(){setRoute('campo');page(`${link('Misiones','misiones')}<h1>Práctica en campo</h1><p>Lo que una pantalla no enseña. Se hace con un tutor autorizado. Marcarlo aquí es un registro personal, no una certificación.</p>${MISSIONS.map(m=>`<label class="choice"><input type="checkbox" data-f="${m.id}" ${M.field[m.id]?'checked':''}> ${m.field}</label>`).join('')}`)
+function fieldPage(){setRoute('campo');page(`<h1>Práctica en campo</h1><p>Lo que una pantalla no enseña. Se hace con un tutor autorizado. Marcarlo aquí es un registro personal, no una certificación.</p>${MISSIONS.map(m=>`<label class="choice"><input type="checkbox" data-f="${m.id}" ${M.field[m.id]?'checked':''}> ${m.field}</label>`).join('')}`)
 $a('[data-f]').forEach(c=>c.onchange=()=>{M.field[c.dataset.f]=c.checked;saveM()})}
 
 /* ---------- encaje con lo anterior ---------- */
 const library=home
 /* library() fija la ruta '' al pintarse: se anula mientras pinta para no crear entradas de historial extra */
 let biblioteca
-biblioteca=function(){let keep=setRoute;setRoute=()=>{};library();setRoute=keep;setRoute('biblioteca');app.insertAdjacentHTML('afterbegin','<div class="chips">'+link('← Aprende','')+'</div>');let h=$q('.hero h1');if(h)h.textContent='Biblioteca y simuladores';if($q('#art'))art()}
+biblioteca=function(){let keep=setRoute;setRoute=()=>{};library();setRoute=keep;setRoute('biblioteca');let h=$q('.hero h1');if(h)h.textContent='Biblioteca';if($q('#art'))art()}
 home=academy
-const prevReview=review
-review=()=>{prevReview();app.firstElementChild.insertAdjacentHTML('afterbegin','<article><h3>Misiones</h3>'+MISSIONS.map(m=>'<p><a href="#m-'+m.id+'">'+m.title+'</a> · '+status(m.id)+'</p>').join('')+'</article>')}
 const prevNavigate=navigate
 navigate=()=>{let h=location.hash.slice(1)
 if(h==='misiones')academy();else if(h==='biblioteca')biblioteca();else if(h==='metodo')method();else if(h==='repaso')reviewDue();else if(h==='campo')fieldPage();else if(h.startsWith('m-'))mission(h.slice(2));else prevNavigate()}

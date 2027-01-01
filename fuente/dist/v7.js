@@ -1,7 +1,7 @@
 'use strict';
 /* O&M Academy v7: rutas con historial, ruta desde cero y módulos visuales nuevos. Datos simulados salvo donde se cita fuente. */
 const v7=load('omV7',{safety:false,symbols:0,strings:[],faults:[],logs:0,sg:[]}),saveV7=()=>store('omV7',v7)
-const HASH0=location.hash;let setRoute=h=>{if(location.hash.slice(1)!==h)history.pushState(null,'',h?'#'+h:location.pathname+location.search)}
+const HASH0=location.hash;let setRoute=h=>{if(location.hash.slice(1)!==h)history.pushState(null,'',h?'#'+h:location.pathname+location.search);situa()}
 const $q=s=>app.querySelector(s),$a=s=>[...app.querySelectorAll(s)]
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function page(html,nav=0){view(nav,'<div class="read v7">'+html+'</div>')}
@@ -37,7 +37,7 @@ view(0,`<div class="hero"><canvas id="art"></canvas><div class="tag">Las Encinas
 /* ---------- Seguridad ---------- */
 const gold=[['Desconectar','Se abren todas las fuentes. En una planta FV con batería hay varias: red, campo y almacenamiento.'],['Prevenir la realimentación','Bloquear y señalizar para que nadie ni nada vuelva a cerrar.'],['Verificar la ausencia de tensión','Se comprueba, no se supone. Una pantalla apagada o 0 kW no lo demuestra.'],['Poner a tierra y en cortocircuito','Obligatorio en alta tensión; en baja, cuando pueda ponerse en tensión accidentalmente.'],['Proteger de elementos próximos y señalizar','Delimitar la zona frente a partes que siguen en tensión.']]
 function safetyRules(){setRoute('seguridad');let done=0
-page(`${link('Ruta','')}<h1>Antes de tocar nada</h1><p>Toca las etapas en orden. Son las del RD 614/2001 para trabajar sin tensión.</p><ol class="steps" id="got"></ol><div id="pool">${shuffle(gold.map((g,i)=>i)).map(i=>'<button class="opt" data-i="'+i+'">'+gold[i][0]+'</button>').join('')}</div><p class="fb" role="status"></p><article id="who" hidden></article><p class="note">Resumen didáctico. Manda el texto del <a target="_blank" rel="noopener" href="https://www.boe.es/eli/es/rd/2001/06/08/614/con">RD 614/2001 (Anexo II)</a> y el procedimiento de tu empresa. Los equipos FV y BESS pueden conservar tensión peligrosa aunque no produzcan.</p>`)
+page(`<h1>Antes de tocar nada</h1><p>Toca las etapas en orden. Son las del RD 614/2001 para trabajar sin tensión.</p><ol class="steps" id="got"></ol><div id="pool">${shuffle(gold.map((g,i)=>i)).map(i=>'<button class="opt" data-i="'+i+'">'+gold[i][0]+'</button>').join('')}</div><p class="fb" role="status"></p><article id="who" hidden></article><p class="note">Resumen didáctico. Manda el texto del <a target="_blank" rel="noopener" href="https://www.boe.es/eli/es/rd/2001/06/08/614/con">RD 614/2001 (Anexo II)</a> y el procedimiento de tu empresa. Los equipos FV y BESS pueden conservar tensión peligrosa aunque no produzcan.</p>`)
 let fb=$q('.fb')
 $a('#pool button').forEach(b=>b.onclick=()=>{let i=+b.dataset.i
 if(i!==done){fb.textContent='Todavía no. Antes de «'+gold[i][0].toLowerCase()+'» falta '+(done===0?'cortar las fuentes de energía.':done===1?'asegurar que nadie pueda volver a conectar.':done===2?'comprobar que de verdad no hay tensión.':'dejar la instalación a tierra y en cortocircuito.');return}
@@ -58,7 +58,7 @@ const symbols=[
 ['Contador','M24 4v8M24 36v8M24 12a12 12 0 1 0 .1 0M18 29V20l6 7 6-7v9','Mide energía en una frontera concreta.']]
 const symbol=(d,n='')=>'<svg viewBox="0 0 48 48" class="sym" role="img" aria-label="'+n+'"><path d="'+d+'"/></svg>'
 function schemes(){setRoute('esquemas')
-page(`${link('Ruta','')}<h1>Leer un esquema</h1><p>Un unifilar dibuja las tres fases con una sola línea. Toca un símbolo. Representación simplificada, inspirada en IEC 60617; el plano real tiene su leyenda.</p><div class="symgrid">${symbols.map((s,i)=>'<button data-s="'+i+'">'+symbol(s[1],s[0])+'<small>'+s[0]+'</small></button>').join('')}</div><p class="fb" id="info" role="status"></p><article id="q"></article>`)
+page(`<h1>Leer un esquema</h1><p>Un unifilar dibuja las tres fases con una sola línea. Toca un símbolo. Representación simplificada, inspirada en IEC 60617; el plano real tiene su leyenda.</p><div class="symgrid">${symbols.map((s,i)=>'<button data-s="'+i+'">'+symbol(s[1],s[0])+'<small>'+s[0]+'</small></button>').join('')}</div><p class="fb" id="info" role="status"></p><article id="q"></article>`)
 $a('[data-s]').forEach(b=>b.onclick=()=>{let s=symbols[+b.dataset.s];$q('#info').textContent=s[0]+'. '+s[2]})
 let order=shuffle(symbols.map((s,i)=>i)),n=0
 function quizSym(){let i=order[n%symbols.length],s=symbols[i],others=shuffle(symbols.filter((x,j)=>j!==i)).slice(0,2)
@@ -77,7 +77,7 @@ if(V>=0)pts.push([V,I])}
 return {pts,voc:voc*n}}
 const peak=c=>c.pts.reduce((b,[V,I])=>V*I>b[0]*b[1]?[V,I]:b,[0,0])
 function strings(){setRoute('strings')
-page(`${link('Ruta','')}<h1>Construye un string</h1><p>Módulos en serie. Sombrea algunos y mira cómo aparece un segundo pico.</p><div class="figure"><div id="mods"></div><svg id="pv" viewBox="0 0 320 170" width="100%" role="img" aria-label="Curva potencia-tensión del string"></svg><strong id="res" role="status"></strong></div><p id="warn" class="warnbox bad" role="status" hidden></p>
+page(`<h1>Construye un string</h1><p>Módulos en serie. Sombrea algunos y mira cómo aparece un segundo pico.</p><div class="figure"><div id="mods"></div><svg id="pv" viewBox="0 0 320 170" width="100%" role="img" aria-label="Curva potencia-tensión del string"></svg><strong id="res" role="status"></strong></div><p id="warn" class="warnbox bad" role="status" hidden></p>
 ${[['n','Módulos en serie',10,34,28],['g','Irradiancia · W/m²',100,1000,900],['tc','Temperatura de célula · °C',-10,70,45],['sh','Módulos sombreados',0,20,0],['f','Luz que les llega · %',0,100,40]].map(([id,t,a,b,v])=>'<label>'+t+'<output id="o'+id+'">'+v+'</output><input type="range" id="r'+id+'" min="'+a+'" max="'+b+'" value="'+v+'"></label>').join('')}
 <article id="q"></article><p class="note">Modelo didáctico de un módulo genérico (Voc 49 V, Isc 18 A a 25 °C; −0,27 %/°C), un diodo de bypass ideal por módulo. No sirve para diseñar: usa las hojas de datos reales.</p>`,4)
 let seen=new Set()
@@ -103,7 +103,7 @@ const faults=[
 ['Un inversor muestra 0 kW y datos congelados, pero el contador de su salida sigue acumulando energía.',2,'Fallo de comunicación o de dato, no necesariamente de potencia','Marca de tiempo antigua y energía que sigue subiendo.','Que el inversor esté sano en todo lo demás.','Revisa hora de la última muestra y enlace de datos.']]
 function faultsPage(){setRoute('faltas');let n=0
 function show(){let [sym,at,what,log,no,next]=faults[n]
-page(`${link('Ruta','')}<h1>¿Dónde mirarías primero?</h1><p><b>Caso ${n+1} de ${faults.length}.</b> ${sym}</p><div class="oneline">${nodes.map((t,i)=>'<button data-n="'+i+'"><i></i>'+t+'</button>').join('')}</div><p class="fb" role="status"></p><div id="sol"></div><p class="note">Modelo didáctico. Qué protección actúa en una planta real depende de su estudio de coordinación y sus ajustes.</p>`)
+page(`<h1>¿Dónde mirarías primero?</h1><p><b>Caso ${n+1} de ${faults.length}.</b> ${sym}</p><div class="oneline">${nodes.map((t,i)=>'<button data-n="'+i+'"><i></i>'+t+'</button>').join('')}</div><p class="fb" role="status"></p><div id="sol"></div><p class="note">Modelo didáctico. Qué protección actúa en una planta real depende de su estudio de coordinación y sus ajustes.</p>`)
 $a('[data-n]').forEach(b=>b.onclick=()=>{let i=+b.dataset.n
 if(i!==at){b.classList.add('bad');$q('.fb').textContent=nodes[i]+': '+(i<at?'el alcance o la señal apuntan más hacia la red que este punto.':'un problema aquí produciría otro alcance o señales distintas. Busca más cerca de los paneles.');return}
 b.classList.add('good');$q('.fb').textContent='Sí, empieza aquí.';if(!v7.faults.includes(n)){v7.faults.push(n);saveV7()}
@@ -120,7 +120,7 @@ const scen=[
 ['Aislamiento bajo',[100,0,0,0,0,100],[['Riso','baja'],['Estado','espera antes de conectar'],['Potencia','0 kW']],'No exporta aunque haya luz. Localizar exige medidas autorizadas.'],
 ['Red ausente',[100,0,0,0,0,0],[['Tensión AC','fuera de condiciones'],['Potencia','0 kW'],['Vecinos','paran a la vez']],'Los strings siguen teniendo tensión: 0 kW no significa sin peligro.']]
 function inside(){setRoute('sg350')
-page(`${link('Ruta','')}<h1>Dentro del SG350HX</h1><p>Elige una situación. Primero piensa qué bloque cambia.</p><div class="chips" id="sc">${scen.map((s,i)=>'<button data-i="'+i+'">'+s[0]+'</button>').join('')}</div><div class="figure"><div class="flow7" id="fl"></div></div><div id="sig"></div>
+page(`<h1>Dentro del SG350HX</h1><p>Elige una situación. Primero piensa qué bloque cambia.</p><div class="chips" id="sc">${scen.map((s,i)=>'<button data-i="'+i+'">'+s[0]+'</button>').join('')}</div><div class="figure"><div class="flow7" id="fl"></div></div><div id="sig"></div>
 <article><h3>Datos del equipo base</h3><dl>${[['Salida aparente máx.','352 kVA a 30 °C · 320 a 40 °C · 295 a 50 °C'],['Corriente CA máx.','254 A'],['Tensión CA nominal','800 V trifásica'],['MPPT','12 (opción 14 o 16)'],['Tensión CC máx.','1.500 V'],['Rango MPP','500–1.500 V; potencia nominal 860–1.300 V']].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')}</dl><p class="note">Según la <a target="_blank" rel="noopener" href="https://vietnam.sungrowpower.com/upload/file/20211119/DS_SG350HX_VN.pdf">hoja de datos SG350HX (2021)</a>. Verifica variante, versión y mercado del equipo instalado.</p></article><article id="q"></article>${link('Practicar en el laboratorio','laboratorio','cta')}`,4)
 function show(i){let [name,flow,sig,why]=scen[i]
 $a('#sc button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
@@ -140,7 +140,7 @@ const logQ=[
 ['¿La energía del tramo es compatible con unos 180 kW sostenidos?',['Sí: 180 kW durante 1/6 h son 30 kWh','Coincide con los 30,1 kWh, sin reconstruir la curva punto a punto.'],['No: deberían ser 180 kWh','Eso exigiría una hora completa.'],['No puede contrastarse','El contador acumulado permite contrastar la media.']],
 ['¿Qué escribirías en el parte?',['INV-04 bajó a ~180 kW hacia las 10:10 UTC; causa sin confirmar. Pedir consigna, temperatura y eventos','Hecho, hora, comparación, límite y siguiente evidencia.'],['INV-04 averiado, sustituir','No hay evidencia de avería ni de componente.'],['Limitación del PPC','No hay ningún dato de consigna en la tabla.']]]
 function logs(){setRoute('registros');let n=0
-page(`${link('Ruta','')}<h1>Leer un registro</h1><p>Datos simulados. El contador acumula kWh de INV-04.</p><div class="tablewrap"><table><thead><tr><th>UTC</th><th>INV-04 kW</th><th>INV-05 kW</th><th>Contador kWh</th></tr></thead><tbody>${logRows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div><article id="q"></article>`)
+page(`<h1>Leer un registro</h1><p>Datos simulados. El contador acumula kWh de INV-04.</p><div class="tablewrap"><table><thead><tr><th>UTC</th><th>INV-04 kW</th><th>INV-05 kW</th><th>Contador kWh</th></tr></thead><tbody>${logRows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div><article id="q"></article>`)
 function step_(){if(n===logQ.length){$q('#q').innerHTML='<h3>Seis lecturas defendidas</h3>'+link('Pasar al laboratorio','laboratorio','cta');return}
 ask($q('#q'),logQ[n],()=>{n++;v7.logs=Math.max(v7.logs,n);saveV7();$q('#q').insertAdjacentHTML('beforeend','<button class="cta">Siguiente</button>');$q('#q').lastElementChild.onclick=step_})}
 step_()}
@@ -177,16 +177,14 @@ Tensión|Diferencia de potencial entre dos puntos. Voltio (V).
 Unifilar|Esquema que representa varias fases con una línea.
 UTC|Hora de referencia común para alinear registros.`.split('\n').map(s=>s.split('|'))
 function glossary(){setRoute('glosario')
-page(`${link('Ruta','')}<h1>Glosario</h1><input type="search" id="s" placeholder="Buscar término" aria-label="Buscar término"><dl id="g"></dl>`)
+page(`<h1>Glosario</h1><input type="search" id="s" placeholder="Buscar término" aria-label="Buscar término"><dl id="g"></dl>`)
 let norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 let draw=()=>{let k=norm($q('#s').value),hit=terms.filter(t=>norm(t.join(' ')).includes(k));$q('#g').innerHTML=hit.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')||'<dd>Sin resultados.</dd>'};$q('#s').oninput=draw;draw()}
 
 /* ---------- Cada pantalla tiene dirección: recarga y «atrás» funcionan ---------- */
-const base_={unit,lesson,review,sim,bank,single,lab,finalTest,exam}
+const base_={unit,lesson,sim,bank,single,lab,finalTest,exam}
 unit=m=>{setRoute('modulo'+m);base_.unit(m)}
 lesson=i=>{setRoute('leccion'+i);base_.lesson(i)}
-review=()=>{setRoute('progreso');base_.review()
-let n=levels();app.firstElementChild.insertAdjacentHTML('afterbegin','<article><h3>Ruta desde cero</h3>'+n.map(l=>'<p>'+l[0]+' · '+pct(l[2])+' %<span class="bar"><i style="width:'+pct(l[2])+'%"></i></span></p>').join('')+'</article>')}
 sim=(n,i=-1)=>{setRoute('sim'+n);base_.sim(n,i);app.firstElementChild.insertAdjacentHTML('afterbegin','<div class="chips">'+[['Strings y sombra','strings'],['Dentro del SG350HX','sg350'],['Fallos en el unifilar','faltas'],['Símbolos','esquemas']].map(([a,h])=>link(a,h)).join('')+'</div>')}
 bank=(m=-1)=>{setRoute('casos');base_.bank(m)}
 single=i=>{setRoute('caso'+i);base_.single(i)}

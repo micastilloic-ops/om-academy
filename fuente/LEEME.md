@@ -10,7 +10,14 @@ Ejecutar: `cd dist && python3 -m http.server 8000 --bind 127.0.0.1` y abrir http
 - `android/clave_firma.pem` firma las actualizaciones: guárdala y no la compartas. Sin ella, una versión nueva no se instala encima de esta.
 - Sin probar en un teléfono real. El laboratorio de importar archivos no abre el selector de archivos dentro de la app.
 
-## En planta (`guias.js`)
+## Organización (`orden.js`, `orden.css`)
+- Cinco pestañas, iguales en móvil y ordenador: Aprende (equipos y curso), Practica (`#practicar`: turnos, misiones, laboratorio, casos y planta en 3D), Averías (guías y alarmas), Noticias y Progreso.
+- La tabla `SITIOS` de `main.js` dice a qué pestaña pertenece cada ruta y adónde vuelve. Una pantalla nueva se añade ahí y en `practiceHome`, sin escribir su propio enlace de volver.
+- `fichas.js`: una ficha por equipo (`#e-inversor`, `#e-rele`…) con sus piezas, qué hace cada una, su modelo 3D y su simulador. Las piezas salen de `E3`; las de seguidor, relé, multímetro y cámara están escritas ahí, sin revisión de un ingeniero.
+- `LLEVO` (en `orden.js`) cuenta lo hecho de cada apartado, para Practica y Progreso.
+- `python3 tests/test_orden.py` comprueba pestañas, enlaces de volver y que se llega a todo desde el menú.
+
+## Averías (`guias.js`)
 - Diez guías de diagnóstico en forma de árbol. Cada paso indica si es a distancia, delante del equipo o solo para personal autorizado; estos últimos piden confirmación.
 - Textos basados en el manual del SG285/320/333/350HX, el del Logger1000 y el protocolo v1.1.53 de Sungrow, leídos en parte. Cotejar con la variante real.
 - `python3 tests/test_guias.py` recorre todos los pasos y comprueba que ningún camino llega a «arrancar» sin preguntar antes si hay alguien trabajando.
@@ -28,7 +35,7 @@ Ejecutar: `cd dist && python3 -m http.server 8000 --bind 127.0.0.1` y abrir http
 - `python3 tests/test_actualizacion.py` (21) prueba el ciclo completo, con firmas falsas y versiones rotas.
 
 ## Móvil (`movil.js`, `movil.css`) y consulta (`consulta.js`)
-- Lecciones a pantalla completa, botón principal abajo, cinco pestañas, teclado numérico y vibración.
+- Lecciones a pantalla completa, botón principal abajo, teclado numérico y vibración.
 - Buscador (`#buscar`), formulario (`#formulas`) y vídeos externos elegidos por título, sin revisar.
 - `python3 tests/test_app.py` (60) simula la app, con y sin red.
 

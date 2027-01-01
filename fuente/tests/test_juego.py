@@ -79,8 +79,7 @@ async def run(w,h):
         ok('turno perfecto 9 estrellas',await ev('P.best')==9,await ev('P.best'))
         await ev("location.hash='inc-q1'");await pg.wait_for_timeout(50);await pg.click('.hit[data-s="mt"]');ok('tocar el equipo da el dato','función 51' in await pg.text_content('#log'))
         await ev("location.hash=''");await pg.wait_for_timeout(50)
-        for n,t in enumerate(['Lección','Sala de control']):
-            await pg.click(f'header nav button >> nth={n}');await pg.wait_for_timeout(60)
+        await pg.click('header nav button[data-n="1"]');await pg.click('.olis a[href="#planta"]');await pg.wait_for_timeout(60)
         ok('navegación Planta','Sala de control' in await ev('app.textContent'))
         await pg.reload();await pg.wait_for_timeout(100);ok('recarga en la sala','Sala de control' in await ev('app.textContent'))
         ok('sin errores',not errs,errs[:3]);await b.close()

@@ -69,6 +69,4 @@ window.scrollTo(0,0)}
 navigate=()=>{let h=location.hash.slice(1),m
 if(!h)learnHome();else if(h==='misiones')academy();else if(h==='practica')practice();else if(h==='temario')syllabus();else if(m=h.match(/^apuntes-(\d+)$/))notes(+m[1]);else if(m=h.match(/^prueba-(\d+)$/))unitTest(+m[1]);else if(h==='planta')plantHome();else if(m=h.match(/^l-([\w.]+)$/))play(m[1]);else if(m=h.match(/^inc-(\w+)$/)){if(!shift||shift.list[shift.k]?.id!==m[1])shift=null;incident(m[1])}else before()}
 home=learnHome
-const simBefore=sim;sim=(n,i)=>{simBefore(n,i);document.querySelectorAll('header nav button').forEach(b=>b.classList.toggle('on',b.dataset.n==='4'))}
-const rev=review;review=()=>{rev();app.firstElementChild.insertAdjacentHTML('afterbegin',`<article><h3>Aprende y Planta</h3><p>${streak()} días seguidos · ${A.xp} puntos · ${Object.keys(A.done).length}/${LES.length} lecciones · ${Object.keys(P.solved).length}/${INC.length} incidencias</p></article>`)}
 }

@@ -5,7 +5,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:n
 .vids a{display:flex;align-items:center;gap:12px;min-height:52px;border-top:1px solid var(--line);color:var(--tx);font-weight:600}.vids .ico{width:22px;height:22px;flex:none;color:var(--or);fill:currentColor}
 @media(max-width:740px){
 header div{padding-block:8px!important}header strong{font-size:19px}
-header nav{grid-template-columns:repeat(5,1fr)!important;padding-top:3px!important}header nav button[data-n="2"]{display:none!important}header nav button,header nav button.on{font-size:12px!important;min-height:52px}
+header nav{grid-template-columns:repeat(5,1fr)!important;padding-top:3px!important}header nav button,header nav button.on{font-size:12px!important;min-height:52px}
 header nav button.on svg{background:#ff8a1f26;box-shadow:0 0 0 6px #ff8a1f26;border-radius:4px}
 .cover{min-height:300px!important}.stats{gap:8px 16px}.stats a{margin-left:0!important}
 .sol-fab{width:58px!important;height:58px!important}
