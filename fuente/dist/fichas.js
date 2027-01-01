@@ -41,7 +41,7 @@ const FICHAS=[
  ['Cámara visible','Hace una foto normal de la misma zona para saber qué se está viendo.','Sin ella cuesta localizar después el módulo o la conexión.','Guardar las dos imágenes con la posición y la hora.']]}]
 /* ficha a la que pertenece una ruta: eq-, v3-, inv-dentro o e- */
 const ficha=h=>h==='inv-dentro'?FICHAS.find(f=>f.id==='inversor'):FICHAS.find(f=>h==='e-'+f.id||f.eq&&h==='eq-'+f.eq||f.e3&&h==='v3-'+f.e3)
-const piezas=f=>f.e3?e3(f.e3).parts:f.p.map(([n,q,f_,v])=>({n,q,f:f_,v}))
+const piezas=f=>f.e3?[...e3(f.e3).parts].sort((a,b)=>a.num-b.num):f.p.map(([n,q,f_,v],i)=>({n,q,f:f_,v,num:i+1}))
 function equipHome(){setRoute('equipos')
 let lis=a=>`<div class="olis">${a.map(f=>`<a href="#e-${f.id}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${f.ic}"/></svg><span><b>${f.n}</b><small>${piezas(f).length} piezas explicadas${f.e3?', en 3D':''}${f.eq?' y con simulador':''}</small></span></a>`).join('')}</div>`
 view(0,`<div class="read duo orden"><h1>Equipos</h1><p class="big">Qué piezas tienen, qué hace cada una y qué pasa si falla.</p><section><h2>En la planta</h2><p>Lo que te encuentras entre el sol y la red.</p>${lis(FICHAS.slice(0,7))}</section><section><h2>Para medir</h2><p>Instrumentos de mantenimiento.</p>${lis(FICHAS.slice(7))}</section>
@@ -49,5 +49,5 @@ view(0,`<div class="read duo orden"><h1>Equipos</h1><p class="big">Qué piezas t
 function fichaPag(id){let f=FICHAS.find(x=>x.id===id);if(!f)return equipHome();setRoute('e-'+id)
 let ps=piezas(f),us=UNITS.filter(u=>u.eq.includes(f.eq)||f.u===u.i),s=f.eq&&eqOf(f.eq)
 view(0,`<div class="read duo orden fic"><h1>${f.n}</h1><p class="big">${f.q}</p><div class="fver">${f.e3?`<a class="p" href="#v3-${f.e3}">Verlo en 3D</a>`:''}${s?`<a class="${f.e3?'':'p'}" href="#eq-${f.eq}">Simulador</a>`:''}${id==='inversor'?'<a href="#inv-dentro">Guía por dentro</a>':''}</div>
-<section><h2>Sus piezas</h2><p>Toca una para ver qué pasa si falla y qué vigilar.</p>${ps.map(p=>`<details class="cres pieza"><summary><span><b>${p.n}</b><small>${p.q}</small></span></summary>${p.como?`<h4>Cómo funciona</h4><p>${p.como}</p>`:''}<h4>Si falla</h4><p>${p.f}</p><h4>Qué vigilar</h4><p>${p.v}</p>${findL(p.l)?link('Lección: '+findL(p.l).title,'l-'+p.l):''}</details>`).join('')}</section>
+<section><h2>Sus piezas</h2><p>Toca una para ver qué pasa si falla y qué vigilar.</p>${ps.map(p=>`<details class="cres pieza"><summary><span><b>${p.num}. ${p.n}</b><small>${p.q}</small></span></summary>${p.como?`<h4>Cómo funciona</h4><p>${p.como}</p>`:''}<h4>Si falla</h4><p>${p.f}</p><h4>Qué vigilar</h4><p>${p.v}</p>${findL(p.l)?link('Lección: '+findL(p.l).title,'l-'+p.l):''}</details>`).join('')}</section>
 ${us.length?`<section><h2>En el curso</h2><div class="chips">${us.map(u=>link(u.n,'apuntes-'+u.i)).join('')}</div></section>`:''}<p class="note">Explicación general para aprender: cada fabricante y modelo cambia. Abrir o medir un equipo real es solo para personal autorizado.</p></div>`);nbsp(app)}
