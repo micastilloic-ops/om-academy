@@ -16,10 +16,10 @@ async def main():
                 ok('foto o dibujo',await g.locator('svg.sgi' if not foto or not (D/'sg350.jpg').exists() else 'img.sgi').count()==1)
                 ok('sin desbordamiento',await ev('document.documentElement.scrollWidth<=innerWidth'))
                 ok('todas las piezas en el recorrido',await ev("SG_.parts.every(p=>document.getElementById('sg-'+p.id))&&document.querySelectorAll('.sge details').length===SG_.parts.length"))
-                for n in await ev('[...new Set(SGM.map(([id])=>sgp(id).num))]'):
+                for n in await ev('SG_.parts.map(p=>p.num)'):
                     await g.locator(f'[data-sg="{n}"]').first.click();t=await g.inner_text('#sgf h2')
                     if not t.startswith(f'{n}. '): ok('número',0,t)
-                ok('números tocables',1);ok('en los números, solo piezas vistas',await ev("SGM.every(([id])=>sgp(id).vis>0)"))
+                ok('los 28 números están sobre la foto, enteros y sin taparse',await ev("(()=>{let m=document.querySelector('#sgm').getBoundingClientRect(),b=[...document.querySelectorAll('#sgm button')].map(x=>({n:+x.dataset.sg,...x.getBoundingClientRect().toJSON()}));return new Set(b.map(x=>x.n)).size===28&&b.every(x=>x.left>=m.left&&x.right<=m.right&&x.top>=m.top&&x.bottom<=m.bottom)&&b.every((x,i)=>b.every((y,j)=>i===j||Math.hypot(x.x-y.x,x.y-y.y)>=x.width))})()"));ok('ocultas marcadas aparte',await ev("SGO.every(([id])=>sgp(id).vis===0||id==='con'||id==='tapa')&&document.querySelectorAll('#sgm .oc').length===9"));ok('números tocables',1);ok('en los números, solo piezas vistas',await ev("SGM.every(([id])=>sgp(id).vis>0)"))
                 ok('numeración seguida, del 1 al 28',await ev("[...document.querySelectorAll('#app .sge summary b')].every((b,i)=>b.textContent.startsWith(i+1+'. '))&&new Set(SG_.parts.map(p=>p.num)).size===28"))
                 ok('enlaces a alarmas válidos',await ev("[...document.querySelectorAll('.sg a[href^=\\'#a-\\']')].every(a=>{let i=a.hash.slice(3);return/^\\d+$/.test(i)?alFind(+i):AL.find(x=>x.k&&slug(x.k)===i)})"))
                 ok('lecciones válidas',await ev("SG_.parts.every(p=>findL(p.l)||p.l==='')"),await ev("SG_.parts.filter(p=>!findL(p.l)).map(p=>p.id+':'+p.l)"))
