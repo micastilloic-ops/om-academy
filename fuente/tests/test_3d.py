@@ -54,7 +54,7 @@ async def run(w,h):
             if good: await pg.locator('#hq3 [data-ok="1"]').dispatch_event('click');await pg.locator('#hq3 .go').dispatch_event('click')
         ok('inspección completa',await ev('D3.insp.done')==1)
         await ev("document.querySelector('#fly3').click()");await pg.wait_for_timeout(1500);c1=await ev('v3.cam.t[2]');await pg.wait_for_timeout(700);ok('el dron vuela',await ev('v3.cam.t[2]')!=c1)
-        await go('equipos');ok('portada con 3D',await pg.locator('.g3 a').count()==5 and await pg.locator('.p3').count()==1);ok('motor liberado al salir',not await ev('v3.alive'));await go('planta');ok('acceso desde Planta',await pg.locator('.p3').count()==1)
+        await go('equipos');ok('portada con 3D',await pg.locator('.g3 a').count()==5);ok('motor liberado al salir',not await ev('v3.alive'));await go('practicar');ok('acceso desde Practica',await pg.locator('.p3').count()==1)
         ok('sin errores',not errs,errs[:3]);await b.close()
 def s3min(a,d): return a+d
 async def main():

@@ -84,7 +84,7 @@ function nlocal(){REV.dueno=true;REV.temas=[];try{let s=JSON.parse(localStorage.
 if(window.ED0){REV.eds=njunta([...(REV.eds||[]),{...window.ED0,muestra:1}])}if(REV.eds?.length)REV.st='ok';npaint();nhome();nrss()
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)nrss()});addEventListener('online',()=>nrss())}
 /* titular del día en la portada */
-function nhome(){let b=document.querySelector('.blocks');if(!b||!REV.eds?.length)return;document.querySelector('.nhome')?.remove();let e=REV.eds[0],a=e.items?.[0];if(!a)return
+function nhome(){let b=document.querySelector('.fincurso');if(!b||!REV.eds?.length)return;document.querySelector('.nhome')?.remove();let e=REV.eds[0],a=e.items?.[0];if(!a)return
 b.insertAdjacentHTML('beforebegin',`<a class="nhome" href="#noticias">${nart(a.cat,99)}<span><small>La revista, ${nday(e.fecha,{day:'numeric',month:'long'})}</small><b>${nx_(a.t)}</b></span></a>`)}
 {const lh=learnHome;learnHome=()=>{lh();nhome()};home=()=>{learnHome()};const before=navigate;navigate=()=>{location.hash==='#noticias'?news():before()}}
 const newsHome=()=>{setRoute('noticias');news()}
