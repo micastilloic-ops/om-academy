@@ -1,5 +1,91 @@
 [
  {
+  "fecha": "2027-01-01",
+  "items": [
+   {
+    "cat": "Normativa",
+    "t": "La UE veta desde hoy los armarios de baterías nuevos que enfrían con gas R134a",
+    "r": "Lo fija el reglamento europeo de gases fluorados. Los enfriadores nuevos de hasta 12 kW deben usar un gas con potencial de calentamiento (PCA) inferior a 150; los mayores, inferior a 750. El R134a tiene 1.430. Lo que ya entró en el mercado se puede vender, pero desde 2028 habrá que probar con papeles la fecha de entrada. Según el artículo, los equipos instalados se pueden seguir recargando.",
+    "por": "El artículo se centra en armarios comerciales de unos 261 kWh, no en grandes contenedores. Lo que añado: mira el gas y la carga en la placa de cada enfriadora. Con R134a, el control de fugas es obligatorio a partir de unos 3,5 kg, y el gas puede encarecerse. Manipularlo exige personal certificado.",
+    "f": "El Periódico de la Energía",
+    "url": "https://elperiodicodelaenergia.com/liquidacion-de-baterias-con-gases-fluorados-los-armarios-con-r134a-se-rematan-con-descuento-antes-del-veto-europeo-del-1-de-enero/",
+    "d": "2026-12-31",
+    "les": "bs3"
+   },
+   {
+    "cat": "España y mercado",
+    "t": "La solar española cierra 2026 con récords, pero con un 34 % menos de instalación nueva",
+    "r": "Es el balance anual de pv magazine; la caída corresponde a enero-octubre. A primeros de diciembre ya se habían superado las 1.000 horas con precio cero o negativo. Un contrato de venta a largo plazo (PPA) solo solar rondaba los 31 €/MWh en el tercer trimestre, frente a unos 48 €/MWh si incluye baterías, según LevelTen. El Gobierno ha adjudicado 818,3 millones a 126 proyectos de almacenamiento, con 9,4 GWh.",
+    "por": "Lo que añado: menos obra nueva y más baterías junto a plantas que ya existen desplazan el trabajo hacia la operación. En los informes, separa las paradas por precio de las averías y de los recortes de red, porque cada una se reclama de forma distinta.",
+    "f": "pv magazine Global, vía Now.Solar",
+    "url": "https://now.solar/2027/01/01/solar-yearbook-2026-spains-solar-market-hits-a-turning-point-pv-magazine-global/",
+    "d": "2026-12-31",
+    "les": "ec1"
+   },
+   {
+    "cat": "Baterías",
+    "t": "Italia adjudica 12 GW de baterías en su subasta de capacidad para 2028",
+    "r": "Son 12 GW nominales, que cuentan como 4,5 GW de capacidad firme, según el operador Terna. La subasta fue el 21 y 22 de diciembre. Zelestra dice haber logrado más de 1 GW y 4 GWh en cinco proyectos, con contratos de 15 años; Edison, 543 MW. Terna aún no ha publicado la lista oficial de ganadores.",
+    "por": "Lo que añado: la diferencia entre 12 y 4,5 GW muestra cuánto se descuenta a una batería por durar pocas horas. España prepara su propio mercado de capacidad, también con potencia firme. Ahí, la disponibilidad y la energía útil real pesan tanto como la potencia de placa.",
+    "f": "ESS News",
+    "url": "https://www.ess-news.com/2026/12/31/italian-capacity-market-winners-detail-awards-ahead-of-terna-report/",
+    "d": "2026-12-31",
+    "les": "bs5"
+   },
+   {
+    "cat": "Tecnología",
+    "t": "Células tándem de perovskita y silicio: récord del 35,5 %, pero aún en laboratorio",
+    "r": "Es el repaso de 2026 de pv magazine. El récord es de Longi, en julio, con certificación de un laboratorio europeo, y es de una célula, no de un módulo. En módulos, Oxford PV comunicó un 25,6 % en junio y prevé fabricar en serie en 2027. En otro ensayo de Longi, una célula conservó el 84 % de su eficiencia inicial tras 2.000 horas.",
+    "por": "Lo que añado: perder un 16 % en 2.000 horas de laboratorio no se traduce directamente a años en campo, pero indica que la durabilidad sigue abierta. Si te ofrecen módulos tándem, pide ensayos independientes de degradación y lee bien la garantía de potencia.",
+    "f": "pv magazine Global, vía Now.Solar",
+    "url": "https://now.solar/2026/12/31/energy-shifts-2026-perovskite-silicon-tandems-hit-35-5-efficiency-pv-magazine-global/",
+    "d": "2026-12-30",
+    "les": "ce5"
+   },
+   {
+    "cat": "O&M y averías",
+    "t": "Para leer con calma: el BMS suele marcar más carga de la que tiene la batería",
+    "r": "Lo dice TWAICE, que vende analítica de baterías, en una entrevista del 24 de diciembre. En el 59 % de los sistemas que analizó, el BMS sobrestimaba el SoC en la parte alta de la carga, normalmente en unos tres puntos. En otro análisis de 96 sistemas, con unos 5 GWh, la mediana no podía usar el 3,2 % de su energía. En el 10 % mejor, la cifra era del 1,2 %.",
+    "por": "Son datos de una empresa con interés comercial. Lo que añado: compara la energía descargada con la que promete el SoC y sigue la diferencia entre celdas. Si crece, revisa el equilibrado y la calibración del SoC con el procedimiento del fabricante antes de hablar de degradación.",
+    "f": "Energy-Storage.news",
+    "url": "https://www.energy-storage.news/year-in-review-twaice-on-the-bess-industrys-shifting-approach-to-battery-analytics/",
+    "d": "2026-12-24",
+    "les": "ba3"
+   },
+   {
+    "cat": "O&M y averías",
+    "t": "Para leer con calma: rotura de vidrio y daño por ultravioleta, los retos del módulo en 2027",
+    "r": "Lo cuentan dos directivos de los laboratorios Kiwa, en una entrevista del 22 de diciembre. Su informe de fiabilidad de 2026 recogió la mayor tasa de fallos y defectos hasta la fecha. Los ensayos posteriores apuntan a menos roturas, pero ven pronto para hablar de tendencia. Algunos módulos pierden cerca del 2,5 % en el ensayo ultravioleta, aunque anuncian menos del 1 % de degradación el primer año.",
+    "por": "Kiwa vende estos ensayos, así que tiene interés en el tema. Lo que añado: al recibir módulos, pide resultados del mismo modelo y lista de materiales. Si aparece un vidrio roto sin impacto visible, anota posición, grapas, par de apriete y número de serie, y busca si se repite.",
+    "f": "PV Tech",
+    "url": "https://www.pv-tech.org/kiwa-pvel-pi-berlin-module-quality-reliability-2026-review/",
+    "d": "2026-12-22",
+    "les": "ce6"
+   },
+   {
+    "cat": "Seguridad",
+    "t": "Para leer con calma: una planta solar chilena, más de tres meses parada tras un ciberataque",
+    "r": "Huatacondo, de 103 MW y con baterías, quedó desconectada el 27 de agosto por una causa comunicada como ciberataque. El análisis enlazado es del 16 de noviembre. El informe diario del coordinador eléctrico chileno del 15 de diciembre la mantenía con un 0 % de disponibilidad. No se ha hecho público cómo entraron, qué sistemas afectó ni quién fue.",
+    "por": "El artículo señala como vías posibles las credenciales de proveedores, el correo fraudulento y el software sin actualizar. Lo que añado: revisa quién tiene acceso remoto a tu planta, quita las cuentas que no se usan y guarda fuera de línea una copia de la configuración de PPC, SCADA e inversores.",
+    "f": "REDIMIN",
+    "url": "https://www.redimin.cl/una-planta-solar-puede-caer-sin-que-toquen-sus-paneles-asi-entran-los-ciberataques",
+    "d": "2026-11-16",
+    "les": "av5"
+   }
+  ],
+  "num": {
+   "v": "596.000 €/MW",
+   "t": "es, aproximadamente, lo que vale hoy una planta fotovoltaica en operación en España. El precio se ha estabilizado tras caer cerca de un 50 % en dos años, según el balance de pv magazine.",
+   "f": "pv magazine Global, vía Now.Solar",
+   "url": "https://now.solar/2027/01/01/solar-yearbook-2026-spains-solar-market-hits-a-turning-point-pv-magazine-global/"
+  },
+  "pal": {
+   "p": "PCA",
+   "x": "Son las siglas de potencial de calentamiento atmosférico. Compara cuánto calienta el planeta un kilo de un gas frente a un kilo de CO₂, normalmente en cien años. Un gas con PCA de 1.430, como el R134a, calienta 1.430 veces más que el CO₂ si se escapa.",
+   "les": "bs3"
+  }
+ },
+ {
   "fecha": "2026-12-31",
   "items": [
    {
