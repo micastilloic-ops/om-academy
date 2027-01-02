@@ -1,5 +1,91 @@
 [
  {
+  "fecha": "2027-01-02",
+  "items": [
+   {
+    "cat": "Seguridad",
+    "d": "2026-12-30",
+    "f": "pv magazine, vía Power Wattz Solar",
+    "les": "av5",
+    "por": "La investigación sigue abierta, así que puede haber novedades. Lo que añado: si llevas equipos Fronius, sigue sus avisos oficiales y desconfía de correos que pidan claves o instalar un firmware urgente. Con cualquier marca, revisa qué cuentas del fabricante pueden entrar en tu planta.",
+    "r": "El fabricante austriaco de inversores lo comunicó el 29 de diciembre. Habla de un ataque limitado y de un intento de extorsión. Según la empresa, no hay datos de clientes afectados, los productos y servicios centrales funcionan y los clientes no tienen que hacer nada. No ha dicho cuándo empezó, qué sistemas alcanzó ni quién está detrás.",
+    "t": "Fronius confirma un ataque con secuestro de datos y dice que está contenido",
+    "url": "https://www.pandwsolar.com/fronius-confirms-limited-ransomware-attack-and-extortion-attempt/"
+   },
+   {
+    "cat": "Normativa",
+    "d": "2026-12-30",
+    "f": "pv magazine Global, vía Now.Solar",
+    "les": "av5",
+    "por": "El autor dirige una empresa que vende ciberseguridad al sector solar. Lo que añado: lo básico no depende de la ley. Haz una lista de equipos conectados y de quién accede, activa la doble verificación, separa redes y prueba que la copia de seguridad se puede restaurar.",
+    "r": "Lo recoge un artículo de opinión con datos de la organización europea ECSO; los otros dos son Francia e Irlanda. Para las entidades esenciales, la multa máxima debe ser de al menos 10 millones de euros o el 2 % de la facturación mundial, lo que sea mayor. No todas las empresas solares entran. En Italia, las plantas solares y eólicas de 1 MW o más debían tener antes de acabar 2026 un controlador central con control remoto de potencia activa.",
+    "t": "Ciberseguridad: España, entre los tres países de la UE sin trasponer del todo la norma NIS2",
+    "url": "https://now.solar/2026/12/31/europes-solar-sector-faces-tougher-cyber-rules-and-faster-ai-attacks-pv-magazine-global/"
+   },
+   {
+    "cat": "Baterías",
+    "d": "2027-01-01",
+    "f": "ESS News",
+    "les": "ba2",
+    "por": "Lo que añado: 587 y 588 Ah parecen iguales, pero no des por hecho que sean intercambiables. Para repuestos, apunta fabricante, modelo exacto y versión de BMS. Y con celdas más grandes, cada una pesa más en la energía del conjunto: una sola celda débil limita más.",
+    "r": "Según la consultora InfoLink, superaron el 10 % del mercado de celdas para gran almacenamiento en la primera mitad de 2026. Los formatos LFP de 587 y 588 Ah son la nueva referencia. Algunos fabricantes preparan celdas de 648 Ah, que podrían llevar un contenedor de 20 pies a 6,9 MWh. Otros han recortado sus planes de 588 Ah.",
+    "t": "Las celdas de más de 500 Ah ganan terreno en las grandes baterías",
+    "url": "https://www.ess-news.com/2027/01/01/large-storage-cells-gain-ground-in-a-year-of-lithium-whiplash/"
+   },
+   {
+    "cat": "Baterías",
+    "d": "2027-01-01",
+    "f": "Greek City Times",
+    "les": "bs1",
+    "por": "La noticia da potencia, pero no energía ni marcas. Lo que añado: es un mercado cercano donde crecerán la puesta en marcha y la posventa. Si das servicio en EMEA, conviene mirar con tiempo repuestos, plazos de envío y técnicos disponibles en la zona.",
+    "r": "Lo anunció el ministro de Energía el 31 de diciembre, tras ponerse en marcha una planta de 150 MW. El objetivo intermedio es de al menos 3,3 GW a finales de 2028. Hay 2,3 GW con oferta de conexión, y el Gobierno quiere ofrecer conexión a otros 5 GW o más durante 2027. El ritmo dependerá de que se amplíen las redes.",
+    "t": "Grecia supera 1 GW de baterías instaladas y apunta a 7 GW en 2030",
+    "url": "https://greekcitytimes.com/2027/01/01/greece-battery-storage-1-gw-2030-target/"
+   },
+   {
+    "cat": "O&M y averías",
+    "d": "2026-12-30",
+    "f": "El Periódico de la Energía",
+    "les": "re3",
+    "por": "No afecta a España, pero muestra un problema técnico general de las redes con muchos inversores. Lo que añado: una batería que no carga a mediodía puede estar cumpliendo una orden. Mira la consigna del PPC antes de buscar la avería en el PCS.",
+    "r": "El operador del sistema busca cuidar la fortaleza de la red, y las medidas durarán todo 2027. Aurora Energy Research simuló su efecto en octubre y noviembre de 2026. Habría habido límites todos los días y unos 0,4 TWh más de recortes, cerca de un 20 %. A las baterías les afectaría sobre todo al cargar. Aurora espera que el efecto baje cuando entren los condensadores síncronos ya contratados.",
+    "t": "Chile limitará desde el 5 de enero la solar, la eólica y las baterías del norte",
+    "url": "https://elperiodicodelaenergia.com/chile-limitara-la-solar-la-eolica-y-las-baterias-del-norte-desde-enero-los-vertidos-renovables-subirian-un-20/"
+   },
+   {
+    "cat": "Tecnología",
+    "d": "2026-12-29",
+    "f": "pv magazine Global, vía Now.Solar",
+    "les": "ca_3",
+    "por": "Lo que añado: hoy la caja suele ir sellada, y abrirla o cambiar sus conectores por tu cuenta puede anular la garantía y la certificación. Pide antes el procedimiento por escrito al fabricante del módulo.",
+    "r": "Es una propuesta de la universidad alemana TH Köln, dentro de un proyecto que coordina Fraunhofer ISE. Se contó en Alemania en septiembre y ahora en inglés. Plantea rellenos que se puedan retirar de la caja de conexiones, para cambiar un conector defectuoso sin desechar piezas más grandes. También estudia vidrio sin antimonio, un metal tóxico. Falta probarlo a escala industrial.",
+    "t": "Para leer con calma: módulos que se puedan reparar, empezando por la caja de conexiones",
+    "url": "https://now.solar/2026/12/29/german-researchers-propose-new-designs-for-more-sustainable-repairable-solar-modules-pv-magazine-global/"
+   },
+   {
+    "cat": "Normativa",
+    "d": "2026-11-30",
+    "f": "El Periódico de la Energía",
+    "les": "bs5",
+    "por": "Según el artículo, a veces hará falta un contador que mida por separado carga y descarga. Lo que añado: afecta a hogares y empresas, no a grandes plantas. Antes de prometer un ahorro a un cliente, comprueba si ya se ha publicado ese desarrollo.",
+    "r": "El artículo es del 30 de noviembre y explica el Real Decreto 1063/2026. Una batería asociada a un consumidor puede tratarse como generación, sola o compartida entre varios. En cada hora cuenta lo que descarga menos lo que consume. La electricidad para cargarla queda exenta de peajes y cargos. Falta un desarrollo que concrete las condiciones y cómo se aplica esa exención en cada caso.",
+    "t": "Para leer con calma: una batería sin placas ya puede contar como autoconsumo en España",
+    "url": "https://elperiodicodelaenergia.com/autoconsumo-sin-placas-solares-el-gobierno-permite-que-una-bateria-domestica-cuente-como-si-fuese-generacion/"
+   }
+  ],
+  "num": {
+   "f": "ESS News",
+   "t": "ha bajado el carbonato de litio desde su pico de mayo (200.500 yuanes por tonelada) hasta la media de la última semana de diciembre (88.600), con precios de SMM. El porcentaje es un cálculo propio con esos dos datos.",
+   "url": "https://www.ess-news.com/2027/01/01/large-storage-cells-gain-ground-in-a-year-of-lithium-whiplash/",
+   "v": "56 %"
+  },
+  "pal": {
+   "les": "bs2",
+   "p": "fortaleza de red",
+   "x": "Indica cuánto aguanta la tensión en un punto de la red cuando algo cambia, como una nube o un cortocircuito. En una red fuerte apenas se mueve; en una débil oscila y los inversores pueden desconectarse o volverse inestables. Se refuerza, por ejemplo, con condensadores síncronos o con inversores formadores de red."
+  }
+ },
+ {
   "fecha": "2027-01-01",
   "items": [
    {
